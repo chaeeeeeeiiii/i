@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#b9e5ef">
   <title>채이 — profile</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    @import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
     :root {
       --sky: #bceaf2;
       --blue: #7bc9df;
@@ -18,7 +20,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0; min-height: 100vh; color: var(--ink);
-      font-family: Tahoma, "Malgun Gothic", sans-serif;
+      font-family: Galmuri11, sans-serif;
       background:
         radial-gradient(ellipse at 15% 12%, rgba(255,255,255,.95), transparent 28%),
         radial-gradient(ellipse at 88% 22%, rgba(255,255,255,.8), transparent 24%),
@@ -30,9 +32,14 @@
       background-image: radial-gradient(#fff 1px, transparent 1px);
       background-size: 5px 5px;
     }
+    button, input, textarea { font-family: Galmuri11, sans-serif; }
     .desktop { width:min(920px, calc(100% - 28px)); margin:34px auto 70px; position:relative; }
     .desktop-icons { display:flex; gap:18px; justify-content:center; margin-bottom:18px; }
-    .desktop-icon { text-align:center; color:#245d75; font-size:11px; text-shadow:0 1px #fff; }
+    .desktop-icon {
+      text-align:center; color:#245d75; font-size:11px; text-shadow:0 1px #fff;
+      cursor:pointer; padding:6px 10px; border-radius:8px; transition:background .15s;
+    }
+    .desktop-icon:hover { background:rgba(255,255,255,.35); }
     .desktop-icon .emoji { display:block; font-size:27px; filter:drop-shadow(0 2px 2px #5b9cb2); margin-bottom:4px; }
     .window {
       background:rgba(231,250,253,.58); border:1px solid rgba(255,255,255,.95);
@@ -46,11 +53,12 @@
       text-shadow:0 1px 2px #267b9c;
     }
     .win-controls { display:flex; gap:4px; }
-    .win-controls span {
+    .win-controls span, .win-controls button {
       width:20px;height:19px;display:grid;place-items:center;border:1px solid #eafcff;
       border-radius:4px;background:linear-gradient(#fff,#9ed8eb);color:#216b8c;
-      font-size:12px;text-shadow:none;box-shadow:0 1px 2px #287e9b;
+      font-size:12px;text-shadow:none;box-shadow:0 1px 2px #287e9b; cursor:pointer; padding:0;
     }
+    .win-controls button:hover { background:linear-gradient(#ffe5e5,#f5a9a9); color:#8c2121; border-color:#fff0f0; }
     .menubar { display:flex; gap:19px; padding:8px 14px; font-size:12px; background:rgba(255,255,255,.55); border-bottom:1px solid #fff; }
     .content { padding:22px; display:grid; grid-template-columns: minmax(0, 1fr) 235px; gap:18px; }
     .hero { display:flex; gap:16px; align-items:center; padding:16px; border-radius:9px; background:var(--glass); border:1px solid var(--line); box-shadow:inset 0 1px #fff; }
@@ -71,14 +79,95 @@
     .tag { padding:7px 11px; border-radius:20px; font-size:12px; background:linear-gradient(#fff,#dff5f8); border:1px solid #fff; box-shadow:0 2px 4px rgba(56,137,162,.12); }
     .sidebox { padding:15px; border-radius:9px; background:rgba(255,255,255,.55); border:1px solid #fff; margin-bottom:14px; }
     .sidebox h3 { font-size:13px; margin:0 0 10px; color:#287f9e; }
-    .link { display:block; text-decoration:none; color:#347e98; padding:9px 10px; margin:7px 0; border-radius:6px; font-size:12px; background:linear-gradient(#fff,#e0f5f8); border:1px solid #fff; box-shadow:0 2px 4px rgba(56,137,162,.1); }
+    .link {
+      display:block; width:100%; text-align:left; text-decoration:none; color:#347e98;
+      padding:9px 10px; margin:7px 0; border-radius:6px; font-size:12px;
+      background:linear-gradient(#fff,#e0f5f8); border:1px solid #fff;
+      box-shadow:0 2px 4px rgba(56,137,162,.1); cursor:pointer; transition:transform .15s, box-shadow .15s;
+    }
     .link:hover { transform:translateY(-1px); box-shadow:0 4px 8px rgba(56,137,162,.2); }
-    .note { font-size:11px; line-height:1.6; color:#5e8b9b; }
+    .note { font-size:11px; line-height:1.6; color:#5e8b9b; margin:0; }
+    .plain-text { font-size: 13px; line-height: 1.8; color: #28566a; margin: 0; }
     .statusbar { padding:7px 12px; background:rgba(255,255,255,.55); border-top:1px solid #fff; font-size:11px; color:#56899a; display:flex; justify-content:space-between; }
-    .taskbar { position:fixed; bottom:0; left:0; right:0; height:37px; display:flex; align-items:center; padding:4px 7px; gap:12px; background:linear-gradient(180deg,#8ed5e8,#3b9fc3 48%,#237ca9 52%,#69c5df); border-top:1px solid #eaffff; box-shadow:0 -2px 10px #4d9eb8; color:white; font-size:12px; text-shadow:0 1px #28728c; }
-    .start { padding:5px 15px; border-radius:5px 12px 12px 5px; background:linear-gradient(#c6f5c8,#4bbd62); border:1px solid #eaffea; font-weight:bold; box-shadow:0 1px 3px #216b86; }
-    .task-pill { padding:5px 15px; background:linear-gradient(#79cce0,#3298bf); border:1px solid #b9eff9; border-radius:3px; }
-    .clock { margin-left:auto; padding:5px 10px; border:1px solid #b5e9f4; border-radius:3px; background:rgba(0,75,120,.18); }
+    .taskbar { position:fixed; bottom:0; left:0; right:0; height:37px; display:flex; align-items:center; padding:4px 7px; gap:8px; background:linear-gradient(180deg,#8ed5e8,#3b9fc3 48%,#237ca9 52%,#69c5df); border-top:1px solid #eaffff; box-shadow:0 -2px 10px #4d9eb8; color:white; font-size:12px; text-shadow:0 1px #28728c; z-index: 100; }
+    .start { padding:5px 15px; border-radius:5px 12px 12px 5px; background:linear-gradient(#c6f5c8,#4bbd62); border:1px solid #eaffea; font-weight:bold; box-shadow:0 1px 3px #216b86; cursor:pointer; }
+    .task-pill { padding:5px 14px; background:linear-gradient(#79cce0,#3298bf); border:1px solid #b9eff9; border-radius:3px; cursor:pointer; white-space:nowrap; }
+    .task-pill.active { background:linear-gradient(#277f9e,#45acd0); box-shadow:inset 0 1px 3px rgba(0,0,0,.25); }
+    .clock { margin-left:auto; padding:5px 10px; border:1px solid #b5e9f4; border-radius:3px; background:rgba(0,75,120,.18); white-space:nowrap; }
+    .modal-overlay {
+      display:none; position:fixed; inset:0; background:rgba(40,100,120,.28);
+      backdrop-filter:blur(3px); z-index:200; align-items:center; justify-content:center;
+      padding:16px;
+    }
+    .modal-overlay.open { display:flex; }
+    .modal-window { width:min(480px, 100%); max-height:calc(100vh - 70px); display:flex; flex-direction:column; }
+    .modal-body { padding:16px; overflow-y:auto; }
+    .tab-bar { display:flex; gap:6px; margin-bottom:12px; }
+    .tab-btn {
+      flex:1; padding:8px; font-size:12px; color:#28566a;
+      background:rgba(255,255,255,.5); border:1px solid #fff; border-radius:6px;
+      cursor:pointer; box-shadow:0 1px 3px rgba(56,137,162,.1);
+    }
+    .tab-btn.active {
+      background:linear-gradient(#fff,#c7eef6); color:#1a6580; font-weight:bold;
+      border-color:#8ed8ee; box-shadow:inset 0 1px #fff, 0 2px 5px rgba(56,137,162,.18);
+    }
+    .msg-textarea {
+      width:100%; height:130px; padding:10px; font-size:13px; color:#28566a;
+      background:rgba(255,255,255,.85); border:1px solid #8ed8ee; border-radius:6px;
+      resize:none; outline:none; line-height:1.6;
+    }
+    .msg-textarea:focus { border-color:#278db9; box-shadow:0 0 0 2px rgba(123,201,223,.35); }
+    .canvas-wrap {
+      background:#ffffff; border:2px solid #8ed8ee; border-radius:6px;
+      overflow:hidden; touch-action:none; margin-bottom:8px;
+    }
+    #drawCanvas { display:block; width:100%; height:240px; cursor:crosshair; }
+    .draw-tools { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px; font-size:11px; }
+    .color-dot {
+      width:22px; height:22px; border-radius:50%; border:2px solid #fff;
+      box-shadow:0 1px 3px rgba(0,0,0,.25); cursor:pointer;
+    }
+    .color-dot.selected { transform:scale(1.18); border-color:#278db9; }
+    .tool-btn {
+      padding:4px 9px; font-size:11px; border-radius:4px; border:1px solid #8ed8ee;
+      background:linear-gradient(#fff,#dff5f8); color:#28566a; cursor:pointer;
+    }
+    .tool-btn.active { background:linear-gradient(#8ed8ee,#45acd0); color:#fff; border-color:#278db9; }
+    .submit-btn {
+      width:100%; margin-top:10px; padding:10px; font-size:13px; font-weight:bold;
+      color:#fff; background:linear-gradient(180deg,#7ed4ec,#2e99c2);
+      border:1px solid #d4f5fc; border-radius:6px; cursor:pointer;
+      text-shadow:0 1px 1px #1e6e8f; box-shadow:0 3px 8px rgba(39,141,185,.25);
+    }
+    .submit-btn:hover { filter:brightness(1.05); }
+    .submit-btn:disabled { opacity:.6; cursor:not-allowed; }
+    .toast {
+      margin-top:10px; padding:8px 10px; border-radius:6px; font-size:12px;
+      background:rgba(214,249,230,.9); border:1px solid #7bd6a1; color:#1f6940;
+      text-align:center; display:none;
+    }
+    .toast.error {
+      background:rgba(255,228,228,.95); border-color:#e89b9b; color:#8f2a2a;
+    }
+    .admin-box { display:flex; flex-direction:column; gap:10px; }
+    .pw-input {
+      width:100%; padding:9px 10px; font-size:13px; border:1px solid #8ed8ee;
+      border-radius:6px; background:rgba(255,255,255,.9); color:#28566a;
+    }
+    .inbox-list { display:flex; flex-direction:column; gap:10px; max-height:290px; overflow-y:auto; padding-right:2px; }
+    .inbox-item {
+      background:rgba(255,255,255,.85); border:1px solid #bfeaf3; border-radius:7px; padding:10px;
+      box-shadow:0 2px 5px rgba(42,120,148,.08);
+    }
+    .inbox-meta { display:flex; justify-content:space-between; font-size:10px; color:#5e8b9b; margin-bottom:6px; }
+    .inbox-text { font-size:12px; line-height:1.5; white-space:pre-wrap; word-break:break-word; margin:0; }
+    .inbox-img { width:100%; max-height:200px; object-fit:contain; background:#fff; border:1px solid #e0f5f8; border-radius:4px; margin-top:4px; }
+    .del-btn { background:none; border:none; color:#c25252; font-size:11px; cursor:pointer; padding:0; }
+    .admin-toggle {
+      display:block; margin:10px auto 0; background:none; border:none;
+      color:#54889b; font-size:11px; cursor:pointer; text-decoration:underline;
+    }
     @media (max-width:680px) {
       .desktop { margin:16px auto 60px; width:calc(100% - 18px); }
       .content { grid-template-columns:1fr; padding:13px; gap:12px; }
@@ -97,12 +186,12 @@
     <div class="desktop-icons" aria-hidden="true">
       <div class="desktop-icon"><span class="emoji">🌐</span>Internet</div>
       <div class="desktop-icon"><span class="emoji">🗂️</span>My profile</div>
-      <div class="desktop-icon"><span class="emoji">💌</span>Message</div>
+      <div class="desktop-icon" onclick="openMsgModal('write')"><span class="emoji">💌</span>Message</div>
     </div>
 
     <section class="window">
       <div class="titlebar">
-        <span>✦ CHAE'S SPACE — 개인 프로필</span>
+        <span>about chaei...</span>
         <div class="win-controls"><span>_</span><span>□</span><span>×</span></div>
       </div>
       <nav class="menubar"><span>파일(F)</span><span>편집(E)</span><span>보기(V)</span><span>즐겨찾기(A)</span><span>도움말(H)</span></nav>
@@ -110,26 +199,30 @@
       <div class="content">
         <div>
           <section class="hero">
-            <div class="avatar"><img src="avatar.jpg" alt="채이 프로필 이미지"></div>
+            <div class="avatar">
+              <img src="avatar.jpg" alt="채이 프로필 이미지" onerror="this.style.display='none'; this.parentNode.innerText='🫧';">
+            </div>
             <div>
               <h1>채이</h1>
               <div class="handle">@42azn</div>
-              <p class="intro">안녕하세요, 채이의 작은 인터넷 공간입니다.<br>편하게 둘러보고 가세요 ♡</p>
+              <p class="intro">10중8구<br>20^ 일상 잡탕계</p>
             </div>
           </section>
 
           <section class="panel">
-            <h2>NOW INTO</h2>
+            <h2>버닝 장르</h2>
             <div class="tag-list">
-              <span class="tag">요즘 버닝 장르</span>
+              <span class="tag">콜옵</span>
+              <span class="tag">스듀</span>
+              <span class="tag">dol</span>
+              <span class="tag">죠죠</span>
+              <span class="tag">온더훅</span>
             </div>
           </section>
 
           <section class="panel">
-            <h2>NOTE</h2>
-            <div class="tag-list">
-              <span class="tag">지뢰</span>
-            </div>
+            <h2>지뢰</h2>
+            <p class="plain-text">알아서 스루함 탐라 유입 신경X</p>
           </section>
         </div>
 
@@ -137,22 +230,429 @@
           <section class="sidebox">
             <h3>🔗 LINK</h3>
             <a class="link" href="https://x.com/42azn" target="_blank" rel="noopener">✧ X / Twitter</a>
-            <a class="link" href="#" aria-label="링크를 나중에 추가하세요">✧ another link (추가 예정)</a>
+            <button class="link" type="button" onclick="openMsgModal('write')">💌 익명 메시지 / 그림</button>
           </section>
           <section class="sidebox">
             <h3>💿 PROFILE INFO</h3>
-            <p class="note">이곳은 채이의 프로필 페이지입니다.<br><br>아직 준비 중인 공간이에요. 천천히 채워갈 예정!</p>
+            <p class="note">편하게 쓰는 계정입니다...<br><br>1년 365일 화내고있음 블락상관x 유출은 참아주세여...</p>
+          </section>
+          <section class="sidebox">
+            <h3>💌 익명 메시지</h3>
+            <div class="tab-bar" style="margin-bottom:8px;">
+              <button id="inlineTabWrite" class="tab-btn active" type="button" onclick="switchInlineTab('write')" style="padding:5px; font-size:11px;">✍️ 글</button>
+              <button id="inlineTabDraw" class="tab-btn" type="button" onclick="switchInlineTab('draw')" style="padding:5px; font-size:11px;">🎨 그림</button>
+            </div>
+            <div id="inlinePanelWrite">
+              <textarea id="inlineMsgInput" class="msg-textarea" style="height:85px; font-size:11px;" maxlength="500" placeholder="익명으로 남기기!"></textarea>
+              <button id="inlineSendTextBtn" class="submit-btn" type="button" onclick="submitInlineText()" style="padding:7px; font-size:11px; margin-top:6px;">보내기</button>
+            </div>
+            <div id="inlinePanelDraw" style="display:none;">
+              <button class="submit-btn" type="button" onclick="openMsgModal('draw')" style="padding:8px; font-size:11px; margin-top:0;">🎨 그림판 크게 열기</button>
+            </div>
+            <div id="inlineToast" class="toast" style="font-size:11px; padding:6px;"></div>
+            <button class="admin-toggle" type="button" onclick="openMsgModal('admin')" style="margin-top:8px;">🔐 받은편지함</button>
           </section>
         </aside>
       </div>
-      <div class="statusbar"><span>완료</span><span>Internet zone · Protected mode</span></div>
+      <div class="statusbar">
+        <span>완료</span>
+        <span>Internet zone · Protected mode</span>
+      </div>
     </section>
   </main>
 
-  <div class="taskbar">
-    <div class="start">⊞ 시작</div>
-    <div class="task-pill">✦ CHAE'S SPACE</div>
-    <div class="clock">☼ 16:20</div>
+  <div id="msgModal" class="modal-overlay" onclick="if(event.target===this) closeMsgModal()">
+    <section class="window modal-window">
+      <div class="titlebar">
+        <span id="modalTitle">💌 익명 메시지 보내기</span>
+        <div class="win-controls">
+          <button type="button" onclick="closeMsgModal()" aria-label="닫기">×</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="tab-bar">
+          <button id="tabWrite" class="tab-btn active" type="button" onclick="switchTab('write')">✍️ 글 남기기</button>
+          <button id="tabDraw" class="tab-btn" type="button" onclick="switchTab('draw')">🎨 그림 그리기</button>
+        </div>
+
+        <div id="panelWrite">
+          <textarea id="msgInput" class="msg-textarea" maxlength="500" placeholder="채이에게 전하고 싶은 말을 익명으로 적어주세요! (비밀로 나만 볼 수 있어요)"></textarea>
+          <button id="sendTextBtn" class="submit-btn" type="button" onclick="submitTextMessage()">📨 익명으로 보내기</button>
+        </div>
+
+        <div id="panelDraw" style="display:none;">
+          <div class="draw-tools">
+            <div class="color-dot selected" style="background:#28566a" data-color="#28566a" onclick="setColor(this)"></div>
+            <div class="color-dot" style="background:#278db9" data-color="#278db9" onclick="setColor(this)"></div>
+            <div class="color-dot" style="background:#ff6b9d" data-color="#ff6b9d" onclick="setColor(this)"></div>
+            <div class="color-dot" style="background:#ffbe3b" data-color="#ffbe3b" onclick="setColor(this)"></div>
+            <div class="color-dot" style="background:#4bbd62" data-color="#4bbd62" onclick="setColor(this)"></div>
+            <div class="color-dot" style="background:#222222" data-color="#222222" onclick="setColor(this)"></div>
+            <input type="range" id="brushSize" min="2" max="18" value="4" style="width:65px;" title="펜 굵기">
+            <button id="eraserBtn" class="tool-btn" type="button" onclick="toggleEraser()">지우개</button>
+            <button class="tool-btn" type="button" onclick="clearCanvas()">전체지우기</button>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="drawCanvas"></canvas>
+          </div>
+          <button id="sendDrawBtn" class="submit-btn" type="button" onclick="submitDrawing()">🎨 그림 익명으로 보내기</button>
+        </div>
+
+        <div id="panelAdmin" style="display:none;">
+          <div id="adminLock" class="admin-box">
+            <p class="note">🔒 채이 전용 받은편지함입니다. Supabase 관리자 계정으로 로그인하세요.</p>
+            <input id="adminEmail" class="pw-input" type="email" placeholder="이메일 주소">
+            <input id="adminPw" class="pw-input" type="password" placeholder="비밀번호 입력" onkeydown="if(event.key==='Enter') unlockInbox()">
+            <button id="loginBtn" class="submit-btn" type="button" onclick="unlockInbox()" style="margin-top:0;">로그인해서 열기</button>
+          </div>
+          <div id="adminInbox" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:12px; font-weight:bold; color:#287f9e;">📬 받은 메시지 (<span id="inboxCount">0</span>)</span>
+              <div style="display:flex; gap:6px;">
+                <button class="tool-btn" type="button" onclick="loadMessages()">새로고침</button>
+                <button class="tool-btn" type="button" onclick="lockInbox()">로그아웃</button>
+              </div>
+            </div>
+            <div id="inboxList" class="inbox-list"></div>
+          </div>
+        </div>
+
+        <div id="toastMsg" class="toast">전송 완료! 채이만 볼 수 있게 저장되었어요 💌</div>
+        <button class="admin-toggle" type="button" onclick="switchTab('admin')">🔐 받은편지함 확인 (채이 전용)</button>
+      </div>
+    </section>
   </div>
+
+  <div class="taskbar">
+    <div class="start" onclick="openMsgModal('write')">⊞ 시작</div>
+    <div class="task-pill active" onclick="closeMsgModal()">about chaei</div>
+    <div class="task-pill" onclick="openMsgModal('write')">💌 Message</div>
+    <div class="clock" id="liveClock">☼ 16:20</div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://avjostuhrnrmudscungt.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_s9fp96gn9v2ZrSq9gAb8hg_v2HrHzzB";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('liveClock').textContent = `☼ ${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    function openMsgModal(tab = 'write') {
+      document.getElementById('msgModal').classList.add('open');
+      switchTab(tab);
+    }
+    function closeMsgModal() {
+      document.getElementById('msgModal').classList.remove('open');
+      hideToast();
+    }
+    async function switchTab(tab) {
+      hideToast();
+      const isWrite = tab === 'write';
+      const isDraw = tab === 'draw';
+      const isAdmin = tab === 'admin';
+
+      document.getElementById('panelWrite').style.display = isWrite ? 'block' : 'none';
+      document.getElementById('panelDraw').style.display = isDraw ? 'block' : 'none';
+      document.getElementById('panelAdmin').style.display = isAdmin ? 'block' : 'none';
+
+      document.getElementById('tabWrite').classList.toggle('active', isWrite);
+      document.getElementById('tabDraw').classList.toggle('active', isDraw);
+
+      document.getElementById('modalTitle').textContent = isAdmin
+        ? '🔐 채이 전용 받은편지함'
+        : isDraw
+          ? '🎨 익명 그림 그리기'
+          : '💌 익명 메시지 보내기';
+
+      if (isDraw) {
+        setTimeout(resizeCanvas, 20);
+      }
+      if (isAdmin) {
+        const { data } = await db.auth.getSession();
+        if (data.session) {
+          document.getElementById('adminLock').style.display = 'none';
+          document.getElementById('adminInbox').style.display = 'block';
+          loadMessages();
+        } else {
+          document.getElementById('adminLock').style.display = 'flex';
+          document.getElementById('adminInbox').style.display = 'none';
+        }
+      }
+    }
+
+    function showToast(text, isError = false) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = text;
+      toast.classList.toggle('error', isError);
+      toast.style.display = 'block';
+      setTimeout(hideToast, 3000);
+    }
+    function hideToast() {
+      document.getElementById('toastMsg').style.display = 'none';
+    }
+
+    function formatTime(isoString) {
+      const d = new Date(isoString);
+      return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    async function submitTextMessage() {
+      const input = document.getElementById('msgInput');
+      const btn = document.getElementById('sendTextBtn');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('내용을 입력해 주세요!', true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '전송 중...';
+      const { error } = await db.from('messages').insert([{ type: 'text', content: text }]);
+      btn.disabled = false;
+      btn.textContent = '📨 익명으로 보내기';
+      if (error) {
+        showToast('전송 실패: ' + error.message, true);
+        return;
+      }
+      input.value = '';
+      showToast('전송 완료! 채이만 볼 수 있게 저장되었어요 💌');
+    }
+
+    function switchInlineTab(tab) {
+      const isWrite = tab === 'write';
+      document.getElementById('inlinePanelWrite').style.display = isWrite ? 'block' : 'none';
+      document.getElementById('inlinePanelDraw').style.display = isWrite ? 'none' : 'block';
+      document.getElementById('inlineTabWrite').classList.toggle('active', isWrite);
+      document.getElementById('inlineTabDraw').classList.toggle('active', !isWrite);
+    }
+
+    function showInlineToast(text, isError = false) {
+      const toast = document.getElementById('inlineToast');
+      toast.textContent = text;
+      toast.classList.toggle('error', isError);
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 3000);
+    }
+
+    async function submitInlineText() {
+      const input = document.getElementById('inlineMsgInput');
+      const btn = document.getElementById('inlineSendTextBtn');
+      const text = input.value.trim();
+      if (!text) {
+        showInlineToast('내용을 입력해 주세요!', true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '전송 중...';
+      const { error } = await db.from('messages').insert([{ type: 'text', content: text }]);
+      btn.disabled = false;
+      btn.textContent = '보내기';
+      if (error) {
+        showInlineToast('전송 실패: ' + error.message, true);
+        return;
+      }
+      input.value = '';
+      showInlineToast('전송 완료! 💌');
+    }
+
+    const canvas = document.getElementById('drawCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let currentColor = '#28566a';
+    let isEraser = false;
+    let hasDrawn = false;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const prev = hasDrawn ? canvas.toDataURL() : null;
+      canvas.width = rect.width;
+      canvas.height = 240;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      if (prev) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = prev;
+      }
+    }
+    window.addEventListener('resize', () => {
+      if (document.getElementById('panelDraw').style.display === 'block') resizeCanvas();
+    });
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      hasDrawn = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = document.getElementById('brushSize').value;
+      ctx.strokeStyle = isEraser ? '#ffffff' : currentColor;
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      drawing = false;
+      ctx.closePath();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function setColor(el) {
+      isEraser = false;
+      document.getElementById('eraserBtn').classList.remove('active');
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+      el.classList.add('selected');
+      currentColor = el.dataset.color;
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      document.getElementById('eraserBtn').classList.toggle('active', isEraser);
+    }
+
+    function clearCanvas() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    }
+
+    async function submitDrawing() {
+      if (!hasDrawn) {
+        showToast('그림을 먼저 그려주세요! 🎨', true);
+        return;
+      }
+      const btn = document.getElementById('sendDrawBtn');
+      btn.disabled = true;
+      btn.textContent = '전송 중...';
+      const dataUrl = canvas.toDataURL('image/png');
+      const { error } = await db.from('messages').insert([{ type: 'image', content: dataUrl }]);
+      btn.disabled = false;
+      btn.textContent = '🎨 그림 익명으로 보내기';
+      if (error) {
+        showToast('전송 실패: ' + error.message, true);
+        return;
+      }
+      clearCanvas();
+      showToast('그림 전송 완료! 채이만 볼 수 있게 저장되었어요 🎨');
+    }
+
+    async function unlockInbox() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPw').value;
+      if (!email || !password) {
+        showToast('이메일과 비밀번호를 입력해 주세요!', true);
+        return;
+      }
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.textContent = '로그인 중...';
+      const { error } = await db.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = '로그인해서 열기';
+      if (error) {
+        showToast('로그인 실패: 이메일 또는 비밀번호를 확인해 주세요.', true);
+        return;
+      }
+      document.getElementById('adminPw').value = '';
+      document.getElementById('adminLock').style.display = 'none';
+      document.getElementById('adminInbox').style.display = 'block';
+      loadMessages();
+    }
+
+    async function lockInbox() {
+      await db.auth.signOut();
+      document.getElementById('adminInbox').style.display = 'none';
+      document.getElementById('adminLock').style.display = 'flex';
+    }
+
+    async function loadMessages() {
+      const list = document.getElementById('inboxList');
+      list.innerHTML = '<p class="note" style="text-align:center; padding:18px 0;">불러오는 중...</p>';
+      const { data, error } = await db
+        .from('messages')
+        .select('*')
+        .order('created_at', { ascending: false });
+      if (error) {
+        list.innerHTML = `<p class="note" style="text-align:center; color:#c25252;">불러오기 실패: ${error.message}</p>`;
+        return;
+      }
+      renderInbox(data || []);
+    }
+
+    async function deleteMessage(id) {
+      const { error } = await db.from('messages').delete().eq('id', id);
+      if (error) {
+        showToast('삭제 실패: ' + error.message, true);
+        return;
+      }
+      loadMessages();
+    }
+
+    function renderInbox(messages) {
+      const list = document.getElementById('inboxList');
+      document.getElementById('inboxCount').textContent = messages.length;
+      if (messages.length === 0) {
+        list.innerHTML = '<p class="note" style="text-align:center; padding:18px 0;">아직 도착한 익명 메시지가 없어요.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      messages.forEach(msg => {
+        const card = document.createElement('div');
+        card.className = 'inbox-item';
+
+        const meta = document.createElement('div');
+        meta.className = 'inbox-meta';
+        meta.innerHTML = `<span>${msg.type === 'image' ? '🎨 익명 그림' : '💌 익명 메시지'} · ${formatTime(msg.created_at)}</span>`;
+        const delBtn = document.createElement('button');
+        delBtn.className = 'del-btn';
+        delBtn.textContent = '삭제';
+        delBtn.onclick = () => deleteMessage(msg.id);
+        meta.appendChild(delBtn);
+        card.appendChild(meta);
+
+        if (msg.type === 'image') {
+          const img = document.createElement('img');
+          img.className = 'inbox-img';
+          img.src = msg.content;
+          img.alt = '익명 그림';
+          card.appendChild(img);
+        } else {
+          const p = document.createElement('p');
+          p.className = 'inbox-text';
+          p.textContent = msg.content;
+          card.appendChild(p);
+        }
+        list.appendChild(card);
+      });
+    }
+  </script>
 </body>
 </html>
