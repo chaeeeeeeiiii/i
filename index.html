@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9e5ef">
+  <title>채이 — profile</title>
+  <style>
+    :root {
+      --sky: #bceaf2;
+      --blue: #7bc9df;
+      --deep: #277f9e;
+      --glass: rgba(255,255,255,.66);
+      --line: rgba(255,255,255,.9);
+      --ink: #28566a;
+      --shadow: 0 12px 28px rgba(42,120,148,.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: Tahoma, "Malgun Gothic", sans-serif;
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(255,255,255,.95), transparent 28%),
+        radial-gradient(ellipse at 88% 22%, rgba(255,255,255,.8), transparent 24%),
+        linear-gradient(145deg, #d8f5f7 0%, #a9dce9 42%, #d7eff4 100%);
+      overflow-x: hidden;
+    }
+    body:before {
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.25;
+      background-image: radial-gradient(#fff 1px, transparent 1px);
+      background-size: 5px 5px;
+    }
+    .desktop { width:min(920px, calc(100% - 28px)); margin:34px auto 70px; position:relative; }
+    .desktop-icons { display:flex; gap:18px; justify-content:center; margin-bottom:18px; }
+    .desktop-icon { text-align:center; color:#245d75; font-size:11px; text-shadow:0 1px #fff; }
+    .desktop-icon .emoji { display:block; font-size:27px; filter:drop-shadow(0 2px 2px #5b9cb2); margin-bottom:4px; }
+    .window {
+      background:rgba(231,250,253,.58); border:1px solid rgba(255,255,255,.95);
+      border-radius:11px 11px 7px 7px; box-shadow:var(--shadow), inset 0 0 0 1px rgba(100,190,211,.22);
+      backdrop-filter:blur(14px); overflow:hidden;
+    }
+    .titlebar {
+      height:34px; display:flex; align-items:center; justify-content:space-between; padding:0 8px 0 12px;
+      color:white; font-weight:bold; font-size:13px; letter-spacing:.2px;
+      background:linear-gradient(180deg,#8ed8ee 0%,#45acd0 48%,#278db9 52%,#6cc6df 100%);
+      text-shadow:0 1px 2px #267b9c;
+    }
+    .win-controls { display:flex; gap:4px; }
+    .win-controls span {
+      width:20px;height:19px;display:grid;place-items:center;border:1px solid #eafcff;
+      border-radius:4px;background:linear-gradient(#fff,#9ed8eb);color:#216b8c;
+      font-size:12px;text-shadow:none;box-shadow:0 1px 2px #287e9b;
+    }
+    .menubar { display:flex; gap:19px; padding:8px 14px; font-size:12px; background:rgba(255,255,255,.55); border-bottom:1px solid #fff; }
+    .content { padding:22px; display:grid; grid-template-columns: minmax(0, 1fr) 235px; gap:18px; }
+    .hero { display:flex; gap:16px; align-items:center; padding:16px; border-radius:9px; background:var(--glass); border:1px solid var(--line); box-shadow:inset 0 1px #fff; }
+    .avatar {
+      width:88px;height:88px;flex:0 0 88px;border-radius:50%;
+      display:grid;place-items:center;font-size:38px;overflow:hidden;
+      background:linear-gradient(145deg,#fff,#b9e9f2 55%,#74c5df);
+      border:4px solid rgba(255,255,255,.9); box-shadow:0 4px 12px #75b9ce;
+    }
+    .avatar img { width:100%; height:100%; object-fit:cover; display:block; }
+    h1 { margin:0 0 5px; font-size:25px; color:#287f9e; text-shadow:0 1px #fff; }
+    .handle { font-size:13px; color:#54889b; }
+    .intro { font-size:13px; line-height:1.65; margin:13px 0 0; }
+    .panel { margin-top:16px; padding:15px; background:var(--glass); border:1px solid var(--line); border-radius:9px; box-shadow:inset 0 1px #fff; }
+    .panel h2 { margin:0 0 12px; font-size:14px; color:#287f9e; display:flex; align-items:center; gap:7px; }
+    .panel h2:before { content:""; width:7px;height:7px;border-radius:50%;background:#5ebbd5;box-shadow:0 0 0 3px #d9f6fa; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:8px; }
+    .tag { padding:7px 11px; border-radius:20px; font-size:12px; background:linear-gradient(#fff,#dff5f8); border:1px solid #fff; box-shadow:0 2px 4px rgba(56,137,162,.12); }
+    .sidebox { padding:15px; border-radius:9px; background:rgba(255,255,255,.55); border:1px solid #fff; margin-bottom:14px; }
+    .sidebox h3 { font-size:13px; margin:0 0 10px; color:#287f9e; }
+    .link { display:block; text-decoration:none; color:#347e98; padding:9px 10px; margin:7px 0; border-radius:6px; font-size:12px; background:linear-gradient(#fff,#e0f5f8); border:1px solid #fff; box-shadow:0 2px 4px rgba(56,137,162,.1); }
+    .link:hover { transform:translateY(-1px); box-shadow:0 4px 8px rgba(56,137,162,.2); }
+    .note { font-size:11px; line-height:1.6; color:#5e8b9b; }
+    .statusbar { padding:7px 12px; background:rgba(255,255,255,.55); border-top:1px solid #fff; font-size:11px; color:#56899a; display:flex; justify-content:space-between; }
+    .taskbar { position:fixed; bottom:0; left:0; right:0; height:37px; display:flex; align-items:center; padding:4px 7px; gap:12px; background:linear-gradient(180deg,#8ed5e8,#3b9fc3 48%,#237ca9 52%,#69c5df); border-top:1px solid #eaffff; box-shadow:0 -2px 10px #4d9eb8; color:white; font-size:12px; text-shadow:0 1px #28728c; }
+    .start { padding:5px 15px; border-radius:5px 12px 12px 5px; background:linear-gradient(#c6f5c8,#4bbd62); border:1px solid #eaffea; font-weight:bold; box-shadow:0 1px 3px #216b86; }
+    .task-pill { padding:5px 15px; background:linear-gradient(#79cce0,#3298bf); border:1px solid #b9eff9; border-radius:3px; }
+    .clock { margin-left:auto; padding:5px 10px; border:1px solid #b5e9f4; border-radius:3px; background:rgba(0,75,120,.18); }
+    @media (max-width:680px) {
+      .desktop { margin:16px auto 60px; width:calc(100% - 18px); }
+      .content { grid-template-columns:1fr; padding:13px; gap:12px; }
+      .hero { padding:13px; }
+      .avatar { width:72px;height:72px;flex-basis:72px;font-size:31px; }
+      h1 { font-size:22px; }
+      .sidecol { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+      .sidebox { margin:0; }
+      .menubar { gap:12px; font-size:11px; }
+    }
+    @media (max-width:390px) { .sidecol { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main class="desktop">
+    <div class="desktop-icons" aria-hidden="true">
+      <div class="desktop-icon"><span class="emoji">🌐</span>Internet</div>
+      <div class="desktop-icon"><span class="emoji">🗂️</span>My profile</div>
+      <div class="desktop-icon"><span class="emoji">💌</span>Message</div>
+    </div>
+
+    <section class="window">
+      <div class="titlebar">
+        <span>✦ CHAE'S SPACE — 개인 프로필</span>
+        <div class="win-controls"><span>_</span><span>□</span><span>×</span></div>
+      </div>
+      <nav class="menubar"><span>파일(F)</span><span>편집(E)</span><span>보기(V)</span><span>즐겨찾기(A)</span><span>도움말(H)</span></nav>
+
+      <div class="content">
+        <div>
+          <section class="hero">
+            <div class="avatar"><img src="avatar.jpg" alt="채이 프로필 이미지"></div>
+            <div>
+              <h1>채이</h1>
+              <div class="handle">@42azn</div>
+              <p class="intro">안녕하세요, 채이의 작은 인터넷 공간입니다.<br>편하게 둘러보고 가세요 ♡</p>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>NOW INTO</h2>
+            <div class="tag-list">
+              <span class="tag">요즘 버닝 장르</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>NOTE</h2>
+            <div class="tag-list">
+              <span class="tag">지뢰</span>
+            </div>
+          </section>
+        </div>
+
+        <aside class="sidecol">
+          <section class="sidebox">
+            <h3>🔗 LINK</h3>
+            <a class="link" href="https://x.com/42azn" target="_blank" rel="noopener">✧ X / Twitter</a>
+            <a class="link" href="#" aria-label="링크를 나중에 추가하세요">✧ another link (추가 예정)</a>
+          </section>
+          <section class="sidebox">
+            <h3>💿 PROFILE INFO</h3>
+            <p class="note">이곳은 채이의 프로필 페이지입니다.<br><br>아직 준비 중인 공간이에요. 천천히 채워갈 예정!</p>
+          </section>
+        </aside>
+      </div>
+      <div class="statusbar"><span>완료</span><span>Internet zone · Protected mode</span></div>
+    </section>
+  </main>
+
+  <div class="taskbar">
+    <div class="start">⊞ 시작</div>
+    <div class="task-pill">✦ CHAE'S SPACE</div>
+    <div class="clock">☼ 16:20</div>
+  </div>
+</body>
+</html>
