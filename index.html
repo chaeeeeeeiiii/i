@@ -176,6 +176,7 @@
       h1 { font-size:22px; }
       .sidecol { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
       .sidebox { margin:0; }
+      .sidebox.full-span { grid-column: 1 / -1; }
       .menubar { gap:12px; font-size:11px; }
     }
     @media (max-width:390px) { .sidecol { grid-template-columns:1fr; } }
@@ -236,7 +237,7 @@
             <h3>💿 PROFILE INFO</h3>
             <p class="note">편하게 쓰는 계정입니다...<br><br>1년 365일 화내고있음 블락상관x 유출은 참아주세여...</p>
           </section>
-          <section class="sidebox">
+          <section class="sidebox full-span">
             <h3>💌 익명 메시지</h3>
             <div class="tab-bar" style="margin-bottom:8px;">
               <button id="inlineTabWrite" class="tab-btn active" type="button" onclick="switchInlineTab('write')" style="padding:5px; font-size:11px;">✍️ 글</button>
