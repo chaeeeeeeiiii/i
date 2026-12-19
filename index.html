@@ -126,7 +126,7 @@ const SB = supabase.createClient("https://avjostuhrnrmudscungt.supabase.co","sb_
 const S = (k,t,o={}) => ({k,t,tags:[],x:'',on:true,...o});
 const TPL = {
   sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'이곳에 글을 작성하세요',secs:[S('tags','버닝 장르',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','PROFILE INFO',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
-  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['구름','진주','레이스']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['장르1',장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
   chat:{name:'💬 채팅창',d:{t:'chat',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'이곳에 글을 작성하세요',secs:[S('tags','취향',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','공지',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}}
 };
 const $ = id => document.getElementById(id);
