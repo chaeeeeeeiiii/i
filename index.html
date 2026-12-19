@@ -121,7 +121,16 @@ const mine = () => { try { return JSON.parse(localStorage.getItem('pm_mine')||'{
 const remember = (id,k,name) => { try { const m=mine(); m[id]={k,name}; localStorage.setItem('pm_mine',JSON.stringify(m)); } catch(e){} };
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast('복사됐어요 ✨'); } catch(e){ toast('길게 눌러서 직접 복사해 주세요'); } };
 const clone = o => JSON.parse(JSON.stringify(o));
-const safe = d => ({ msg:d.msg!==false, t:TPL[d.t]?d.t:'sky', name:String(d.name||'').slice(0,40), handle:String(d.handle||'').slice(0,40), av:String(d.av||'').slice(0,300), intro:String(d.intro||'').slice(0,300),
+const JPG = /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/;
+const isImg = s => /^https:\/\//.test(s) || (JPG.test(s) && s.length<=12000);
+const cleanAv = s => { s=String(s||''); return s.startsWith('data:') ? (JPG.test(s)&&s.length<=12000?s:'') : s.slice(0,300); };
+const photoToData = file => new Promise((res,rej)=>{ const u=URL.createObjectURL(file), im=new Image();
+  im.onload=()=>{ URL.revokeObjectURL(u); const s=Math.min(im.width,im.height), sx=(im.width-s)/2, sy=(im.height-s)/2;
+    for (const px of [160,128,96,72]) { const c=document.createElement('canvas'); c.width=c.height=px; const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,px,px); x.drawImage(im,sx,sy,s,s,0,0,px,px);
+      for (const q of [.8,.65,.5]) { const r=c.toDataURL('image/jpeg',q); if (r.length<=9000) return res(r); } }
+    rej(); };
+  im.onerror=()=>{ URL.revokeObjectURL(u); rej(); }; im.src=u; });
+const safe = d => ({ msg:d.msg!==false, t:TPL[d.t]?d.t:'sky', name:String(d.name||'').slice(0,40), handle:String(d.handle||'').slice(0,40), av:cleanAv(d.av), intro:String(d.intro||'').slice(0,300),
   l1:String(d.l1||'').slice(0,30), tags:(d.tags||[]).slice(0,20).map(x=>String(x).slice(0,30)), l2:String(d.l2||'').slice(0,30), mine:String(d.mine||'').slice(0,600),
   infoT:String(d.infoT||'').slice(0,30), info:String(d.info||'').slice(0,600), links:(d.links||[]).slice(0,5).map(x=>({l:String(x.l||'').slice(0,30),u:String(x.u||'').slice(0,300)})) });
 
@@ -130,7 +139,7 @@ function viewSky(d) {
   w.append(el('div','titlebar',`about ${d.name}...`));
   const b = el('div','body'); b.style.background = 'var(--bg)';
   const hero = el('div','hero'), av = el('div','avatar');
-  if (/^https:\/\//.test(d.av)) { const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent = d.av || '🫧';
+  if (isImg(d.av)) { const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent = d.av || '🫧';
   const who = el('div'); who.append(el('h1',0,d.name), el('div','handle',d.handle), el('p','intro',d.intro)); hero.append(av,who);
   const pl = el('div','pl'), main = el('div'), side = el('div');
   const p1 = el('div','card'); p1.append(el('h2',0,d.l1)); d.tags.filter(Boolean).forEach(t=>p1.append(el('span','tag',t)));
@@ -143,7 +152,7 @@ function viewSky(d) {
 }
 
 const linkEls = d => d.links.filter(x=>x.l).map(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','link','✧ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; return a; } return el('div','link','✧ '+x.l); });
-function avEl(d) { const av=el('div','avatar'); if(/^https:\/\//.test(d.av)){ const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent=d.av||'🫧'; return av; }
+function avEl(d) { const av=el('div','avatar'); if(isImg(d.av)){ const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent=d.av||'🫧'; return av; }
 function viewAngel(d) {
   const w=el('section','angel'), n=el('div','ain');
   [['🪽','dl'],['🦄','dr'],['👼','dbl'],['👼','dbr'],['†','sw1'],['†','sw2']].forEach(([c,k])=>{ const s=el('span','dc '+k,c); s.setAttribute('aria-hidden','true'); w.append(s); });
@@ -232,7 +241,11 @@ function editor(st) {
   const field = (lab,k,ml) => { const l=el('label',0,lab), i=el(ml?'textarea':'input'); i.value=d[k]; i.oninput=()=>{d[k]=i.value;paint()}; form.append(l,i); };
   const chips=el('div','chips'); const drawChips=()=>{ chips.replaceChildren(); Object.entries(TPL).forEach(([k,v])=>{ const c=el('button','chip'+(d.t===k?' on':''),v.name); c.type='button'; c.onclick=()=>{d.t=k;drawChips();paint()}; chips.append(c); }); }; drawChips();
   form.append(el('label',0,'양식(색상)'),chips);
-  field('이름','name'); field('아이디','handle'); field('프로필 이미지 (이모지 또는 https:// 이미지 주소)','av'); field('소개','intro',1);
+  field('이름','name'); field('아이디','handle'); { const l=el('label',0,'프로필 이미지 (이모지 / https:// 주소 / 내 사진)'), i=el('input'), fb=el('button','btn sub','📁 내 사진 올리기'), fi=el('input'), has=()=>d.av.startsWith('data:');
+    i.value=has()?'':d.av; i.placeholder=has()?'📷 내 사진 사용 중':'이모지 또는 https:// 주소'; i.oninput=()=>{d.av=i.value;paint()};
+    fi.type='file'; fi.accept='image/*'; fi.style.display='none'; fb.type='button'; fb.style.marginTop='6px'; fb.onclick=()=>fi.click();
+    fi.onchange=async()=>{ const f=fi.files[0]; if(!f) return; try{ d.av=await photoToData(f); i.value=''; i.placeholder='📷 내 사진 사용 중'; paint(); toast('사진 적용! 저장하면 반영돼요'); }catch(e){ toast('사진을 불러오지 못했어요 😢'); } fi.value=''; };
+    form.append(l,i,fb,fi); } field('소개','intro',1);
   field('섹션1 제목','l1');
   const tl=el('label',0,'섹션1 태그 (쉼표로 구분)'), ti=el('input'); ti.value=d.tags.join(', '); ti.oninput=()=>{d.tags=ti.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);paint()}; form.append(tl,ti);
   field('섹션2 제목','l2'); field('섹션2 내용','mine',1); field('정보 박스 제목','infoT'); field('정보 박스 내용','info',1);
