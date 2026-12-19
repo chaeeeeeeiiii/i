@@ -55,7 +55,6 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 [data-t=angel] .titlebar{color:#666a78;text-shadow:0 1px #fff}
 [data-t=angel] .avatar{filter:grayscale(1)}
 .tcard .pv{border:1px solid #fff;border-radius:10px;text-align:center;min-height:96px;transition:transform .15s}.tcard:hover .pv{transform:translateY(-3px)}
-/* ---- chat (2007 iPhone SMS) ---- */
 .tcard[data-t=chat] .pv{background:repeating-linear-gradient(90deg,#fff 0 7px,#edf1f7 7px 8px);padding:10px 6px}
 .col-chat{max-width:390px;margin:0 auto}.col-angel{max-width:560px;margin:0 auto}
 .ph{border-radius:14px;overflow:hidden;border:1px solid #fff;background:#fff;box-shadow:0 14px 34px rgba(30,45,70,.4);font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',sans-serif;color:#111}
@@ -76,7 +75,6 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 .kr{display:flex;gap:4px;margin-bottom:6px;padding:0 1px}.kr:nth-child(2){padding:0 5%}
 .k{flex:1;min-width:0;height:34px;display:grid;place-items:center;font-size:17px;color:#222;background:linear-gradient(#fdfdfd,#c9ced6);border-radius:5px;box-shadow:0 1px 0 #151b29}
 .k.sp{flex:1.4;background:linear-gradient(#aeb7c6,#7a8497);color:#fff;font-size:13px}.k.w2{flex:2}.k.w6{flex:6;font-size:13px}
-/* ---- angelcore (lace + silver, y2k windows) ---- */
 .angel{position:relative;margin-top:60px;padding:12px;background:radial-gradient(circle,#fff 0 5px,#d9dce4 5.5px 6.5px,#f6f6f9 7px 9.5px,#bfc3cf 10px 11px,transparent 11.5px) 0 0/24px 24px round;filter:drop-shadow(0 10px 18px rgba(70,90,140,.35))}
 .ain{position:relative;z-index:1;padding:60px 32px 72px;text-align:center;background:linear-gradient(#fdfdff,#f1f2f7);border:1px solid #c3c7d3;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #dfe1e8,inset 0 0 40px rgba(255,255,255,.9)}
 .dc{position:absolute;z-index:2;line-height:1;pointer-events:none;filter:grayscale(1) drop-shadow(0 2px 4px rgba(60,70,100,.35))}
@@ -101,7 +99,6 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 .npm{padding:2px 7px;font-size:12px;color:#222;word-spacing:4px}
 .npb{margin:0 3px 3px;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.7;color:#333;background:#fff;border:2px inset #aaa;font-style:normal;white-space:pre-wrap;word-break:break-word}
 .dot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;padding:0}
-/* ---- y2k desktop ---- */
 .dtop{display:flex;justify-content:center;gap:22px;margin:4px 0 16px}
 .dic{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--ink)}
 .dic .ico{font-size:40px;line-height:1;filter:drop-shadow(0 3px 4px rgba(var(--sh),.35))}
@@ -122,11 +119,16 @@ h2.dt:before{content:"";display:inline-block;width:14px;height:14px;margin-right
 <div class="wrap" id="app"></div>
 <div class="toast" id="toast"></div>
 <script>
-const SB = supabase.createClient("https://avjostuhrnrmudscungt.supabase.co","sb_publishable_s9fp96gn9v2ZrSq9gAb8hg_v2HrHzzB");
+let SB = null;
+try {
+  SB = supabase.createClient("https://avjostuhrnrmudscungt.supabase.co","sb_publishable_s9fp96gn9v2ZrSq9gAb8hg_v2HrHzzB");
+} catch (e) {
+  console.error("Supabase 로드 실패:", e);
+}
 const S = (k,t,o={}) => ({k,t,tags:[],x:'',on:true,...o});
 const TPL = {
   sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'이곳에 글을 작성하세요',secs:[S('tags','버닝 장르',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','PROFILE INFO',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
-  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['장르1',장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
   chat:{name:'💬 채팅창',d:{t:'chat',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'이곳에 글을 작성하세요',secs:[S('tags','취향',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','공지',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}}
 };
 const $ = id => document.getElementById(id);
@@ -230,14 +232,18 @@ function msgBox(id) {
   const set=m=>{ mode=m; ta.style.display=m==='text'?'block':'none'; cv.style.display=m==='draw'?'block':'none'; tools.style.display=m==='draw'?'flex':'none'; tb[0].classList.toggle('on',m==='text'); tb[1].classList.toggle('on',m==='draw'); };
   const tb=[['text','✍️ 글'],['draw','🎨 그림']].map(([m,l])=>{ const b=el('button','chip',l); b.type='button'; b.onclick=()=>set(m); tabs.append(b); return b; });
   send.style.cssText='width:100%;margin-top:10px'; send.type='button';
-  send.onclick=async()=>{ const t=mode==='text', v=t?ta.value.trim():(dirty?cv.toDataURL('image/png'):''); if(!v) return toast(t?'내용을 입력해 주세요!':'그림을 먼저 그려주세요!');
+  send.onclick=async()=>{
+    if(!SB) return toast('서버 연결에 실패했어요 😢');
+    const t=mode==='text', v=t?ta.value.trim():(dirty?cv.toDataURL('image/png'):''); if(!v) return toast(t?'내용을 입력해 주세요!':'그림을 먼저 그려주세요!');
     send.disabled=true; const {data,error}=await SB.rpc('send_message',{pid:id,mtype:t?'text':'image',c:v}); send.disabled=false;
     if(error||!data) return toast('전송 실패 😢'); if(t) ta.value=''; else clr(); toast('전송 완료! 💌'); };
   c.append(tabs,ta,cv,tools,send); set('text'); return c;
 }
 function inboxBox(id,k) {
   const c=el('div','card'); c.style.marginTop='14px'; const ref=el('button','btn sub','새로고침'), list=el('div'); c.append(el('h2',0,'📬 받은편지함 (나만 볼 수 있어요)'),ref,list);
-  const load=async()=>{ list.textContent='불러오는 중...'; const {data,error}=await SB.rpc('list_messages',{pid:id,pkey:k}); if(error){ list.textContent='불러오기 실패'; return; }
+  const load=async()=>{
+    if(!SB){ list.textContent='서버 연결 실패'; return; }
+    list.textContent='불러오는 중...'; const {data,error}=await SB.rpc('list_messages',{pid:id,pkey:k}); if(error){ list.textContent='불러오기 실패'; return; }
     list.replaceChildren(); if(!data.length) list.append(el('p','note','아직 메시지가 없어요'));
     data.forEach(m=>{ const it=el('div','card'); it.style.margin='8px 0'; const t=new Date(m.created_at);
       it.append(el('div','note',`${m.type==='image'?'🎨':'💌'} ${t.getMonth()+1}/${t.getDate()} ${String(t.getHours()).padStart(2,'0')}:${String(t.getMinutes()).padStart(2,'0')}`));
@@ -303,7 +309,9 @@ function editor(st) {
     const v=`${BASE}?p=${id}`, e=`${BASE}?p=${id}#${key}`;
     sh.append(el('label',0,'공유 링크 (다른 사람에게 보여줄 주소)')); const i1=el('input'); i1.value=v; i1.readOnly=true; const c1=el('button','btn sub','복사'); c1.onclick=()=>copy(v); sh.append(i1,c1);
     sh.append(el('label',0,'수정 링크 (나만 보관! 이 주소로만 수정 가능)')); const i2=el('input'); i2.value=e; i2.readOnly=true; const c2=el('button','btn sub','복사'); c2.onclick=()=>copy(e); sh.append(i2,c2); };
-  save.onclick=async()=>{ save.disabled=true; const data=safe(d);
+  save.onclick=async()=>{
+    if(!SB) return toast('서버 연결에 실패했어요 😢');
+    save.disabled=true; const data=safe(d);
     if (id) { const {data:ok,error}=await SB.rpc('update_profile',{pid:id,pkey:key,d:data}); save.disabled=false; if(error||!ok) return toast('저장 실패 😢'); toast('저장 완료!'); showShare(); }
     else { const {data:r,error}=await SB.rpc('create_profile',{d:data}); save.disabled=false; if(error||!r||!r[0]) return toast('저장 실패: '+(error?error.message:'')); id=r[0].pid; key=r[0].pkey; remember(id,key,data.name); history.replaceState(null,'',`?p=${id}#${key}`); save.textContent='💾 저장하기'; showShare(); } };
   const back=el('button','btn sub','← 양식 다시 고르기'); back.style.marginTop='8px'; back.onclick=()=>{ location.href=BASE; };
@@ -311,7 +319,9 @@ function editor(st) {
 }
 
 async function viewer(id) {
-  const a=$('app'); a.textContent='불러오는 중...';
+  const a=$('app');
+  if(!SB){ a.replaceChildren(el('div','card','서버 연결에 실패했어요 😢')); return; }
+  a.textContent='불러오는 중...';
   const {data,error}=await SB.rpc('get_profile',{pid:id});
   if (error||!data) { a.replaceChildren(el('div','card','존재하지 않는 프로필이에요 😢')); return; }
   const d=safe(data); document.body.dataset.t=d.t; document.title=`${d.name} — profile`;
