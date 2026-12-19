@@ -8,7 +8,7 @@
 <style>
 @import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Nanum+Myeongjo&display=swap');
-:root,[data-t=sky]{--bg:linear-gradient(145deg,#d8f5f7,#a9dce9 42%,#d7eff4);--tb:linear-gradient(180deg,#8ed8ee,#45acd0 48%,#278db9 52%,#6cc6df);--ink:#28566a;--deep:#277f9e;--soft:#e0f5f8;--line:#8ed8ee;--sh:42,120,148}
+:root,[data-t=sky]{--bg:radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(145deg,#d8f5f7,#a9dce9 42%,#d7eff4);--tb:linear-gradient(180deg,#8ed8ee,#45acd0 48%,#278db9 52%,#6cc6df);--ink:#28566a;--deep:#277f9e;--soft:#e0f5f8;--line:#8ed8ee;--sh:42,120,148}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Galmuri11,sans-serif;background:var(--bg);background-attachment:fixed;padding-bottom:60px}
 button,input,textarea{font-family:inherit;color:var(--ink)}
@@ -101,6 +101,21 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 .npm{padding:2px 7px;font-size:12px;color:#222;word-spacing:4px}
 .npb{margin:0 3px 3px;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.7;color:#333;background:#fff;border:2px inset #aaa;font-style:normal;white-space:pre-wrap;word-break:break-word}
 .dot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;padding:0}
+/* ---- y2k desktop ---- */
+.dtop{display:flex;justify-content:center;gap:22px;margin:4px 0 16px}
+.dic{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--ink)}
+.dic .ico{font-size:40px;line-height:1;filter:drop-shadow(0 3px 4px rgba(var(--sh),.35))}
+.wb{margin-left:auto;display:flex;gap:6px}.wb i{width:26px;height:24px;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--deep);text-shadow:none;background:linear-gradient(#fff,var(--soft));border:1px solid #fff;border-radius:6px;box-shadow:0 1px 3px rgba(var(--sh),.3)}
+.menubar{display:flex;flex-wrap:wrap;gap:6px 14px;padding:9px 14px;font-size:12px;background:rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.8)}
+.stbar2{display:flex;justify-content:space-between;gap:8px;padding:8px 14px;font-size:12px;background:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.8)}
+.window .hero.card{margin-bottom:14px;padding:16px}.window .hero .avatar{width:96px;height:96px;flex:0 0 96px;font-size:40px}
+h2.dt:before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#6cc6df 55%,#278db9);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.bot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.bot .card{margin-bottom:0}
+.task{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:8px;height:46px;padding:0 8px;background:var(--tb);border-top:2px solid rgba(255,255,255,.8);box-shadow:0 -4px 14px rgba(var(--sh),.25);font-family:Galmuri11,sans-serif}
+.task .st{padding:6px 14px;border-radius:14px;font-weight:bold;font-size:13px;color:#fff;background:linear-gradient(#9be897,#3fb54a 50%,#2f9e3a 52%,#6bd36a);border:1px solid #fff;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.task .tb1,.task .clk{padding:6px 12px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.85);border-radius:6px;background:rgba(255,255,255,.22);text-shadow:0 1px 1px rgba(0,0,0,.25);white-space:nowrap}
+.task .tb1{max-width:46%;overflow:hidden;text-overflow:ellipsis}.task .clk{margin-left:auto;background:rgba(0,0,0,.08)}
+.edit .task{position:static;margin-top:10px;border-radius:8px}
 </style>
 </head>
 <body>
@@ -108,10 +123,11 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 <div class="toast" id="toast"></div>
 <script>
 const SB = supabase.createClient("https://avjostuhrnrmudscungt.supabase.co","sb_publishable_s9fp96gn9v2ZrSq9gAb8hg_v2HrHzzB");
+const S = (k,t,o={}) => ({k,t,tags:[],x:'',on:true,...o});
 const TPL = {
-  sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'한 줄 소개를\n적어보세요',l1:'버닝 장르',tags:['장르1','장르2'],l2:'지뢰',mine:'알아서 스루함',infoT:'PROFILE INFO',info:'편하게 쓰는 계정입니다',links:[{l:'X / Twitter',u:''}]}},
-  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'천국에서 보내는 한 줄 소개',l1:'좋아하는 것',tags:['구름','진주','레이스'],l2:'지뢰',mine:'맞팔 강요, 무단 전재',infoT:'ABOUT',info:'천천히 답장해요',links:[{l:'X / Twitter',u:''}]}},
-  chat:{name:'💬 채팅창',d:{t:'chat',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'안녕하세요!\n잘 부탁드려요 :)',l1:'취향',tags:['장르1','장르2'],l2:'주의사항',mine:'블락 상관없음',infoT:'공지',info:'유출은 참아주세요',links:[{l:'X / Twitter',u:''}]}}
+  sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'이곳에 글을 작성하세요',secs:[S('tags','버닝 장르',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','PROFILE INFO',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['구름','진주','레이스']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  chat:{name:'💬 채팅창',d:{t:'chat',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'이곳에 글을 작성하세요',secs:[S('tags','취향',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','공지',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}}
 };
 const $ = id => document.getElementById(id);
 const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
@@ -130,25 +146,39 @@ const photoToData = file => new Promise((res,rej)=>{ const u=URL.createObjectURL
       for (const q of [.8,.65,.5]) { const r=c.toDataURL('image/jpeg',q); if (r.length<=9000) return res(r); } }
     rej(); };
   im.onerror=()=>{ URL.revokeObjectURL(u); rej(); }; im.src=u; });
+const KS = ['tags','text','info'];
+const secsOf = d => Array.isArray(d.secs) ? d.secs : [{k:'tags',t:d.l1,tags:d.tags,on:true},{k:'text',t:d.l2,x:d.mine,on:true},{k:'info',t:d.infoT,x:d.info,on:true}];
 const safe = d => ({ msg:d.msg!==false, t:TPL[d.t]?d.t:'sky', name:String(d.name||'').slice(0,40), handle:String(d.handle||'').slice(0,40), av:cleanAv(d.av), intro:String(d.intro||'').slice(0,300),
-  l1:String(d.l1||'').slice(0,30), tags:(d.tags||[]).slice(0,20).map(x=>String(x).slice(0,30)), l2:String(d.l2||'').slice(0,30), mine:String(d.mine||'').slice(0,600),
-  infoT:String(d.infoT||'').slice(0,30), info:String(d.info||'').slice(0,600), links:(d.links||[]).slice(0,5).map(x=>({l:String(x.l||'').slice(0,30),u:String(x.u||'').slice(0,300)})) });
+  secs:secsOf(d).slice(0,8).map(s=>({k:KS.includes(s.k)?s.k:'text',t:String(s.t||'').slice(0,30),x:String(s.x||'').slice(0,600),tags:(s.tags||[]).slice(0,20).map(x=>String(x).slice(0,30)),on:s.on!==false})),
+  links:(d.links||[]).slice(0,5).map(x=>({l:String(x.l||'').slice(0,30),u:String(x.u||'').slice(0,300)})) });
 
 function viewSky(d) {
+  const root=el('div'), top=el('div','dtop');
+  [['🌐','Internet',()=>{ const l=d.links.find(x=>/^https:\/\//.test(x.u)); if(l) window.open(l.u,'_blank','noopener'); }],
+   ['📁','My profile',()=>window.scrollTo({top:0,behavior:'smooth'})],
+   ['💌','Message',()=>{ const m=document.getElementById('msgbox'); if(m) m.scrollIntoView({behavior:'smooth'}); else toast('이 프로필은 메시지를 받지 않아요'); }]
+  ].forEach(([e,l,fn])=>{ const b=el('button','dic'); b.type='button'; b.append(el('span','ico',e),el('span',0,l)); b.onclick=fn; top.append(b); });
   const w = el('section','window'); w.dataset.t = d.t;
-  w.append(el('div','titlebar',`about ${d.name}...`));
+  const tbar=el('div','titlebar'), wb=el('span','wb'); ['_','□','×'].forEach(c=>wb.append(el('i',0,c))); tbar.append(el('span',0,`about ${d.name}...`),wb); w.append(tbar);
+  const mb=el('div','menubar'); ['파일(F)','편집(E)','보기(V)','즐겨찾기(A)','도움말(H)'].forEach(x=>mb.append(el('span',0,x))); w.append(mb);
   const b = el('div','body'); b.style.background = 'var(--bg)';
-  const hero = el('div','hero'), av = el('div','avatar');
+  const hero = el('div','hero card'), av = el('div','avatar');
   if (isImg(d.av)) { const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent = d.av || '🫧';
-  const who = el('div'); who.append(el('h1',0,d.name), el('div','handle',d.handle), el('p','intro',d.intro)); hero.append(av,who);
-  const pl = el('div','pl'), main = el('div'), side = el('div');
-  const p1 = el('div','card'); p1.append(el('h2',0,d.l1)); d.tags.filter(Boolean).forEach(t=>p1.append(el('span','tag',t)));
-  const p2 = el('div','card'); p2.append(el('h2',0,d.l2), el('p','pre',d.mine));
-  main.append(p1,p2);
-  const s1 = el('div','card'); s1.append(el('h2',0,'🔗 LINK'));
+  const who = el('div'); who.append(el('h1',0,d.name), el('div','handle',d.handle), el('p','intro',d.intro)); hero.append(av,who); b.append(hero);
+  const on=d.secs.filter(s=>s.on);
+  on.filter(s=>s.k!=='info').forEach(s=>{ const c=el('div','card'); c.append(el('h2','dt',s.t));
+    if(s.k==='tags') s.tags.filter(Boolean).forEach(x=>c.append(el('span','tag',x))); else c.append(el('p','pre',s.x)); b.append(c); });
+  const bot=el('div','bot'), s1=el('div','card'); s1.append(el('h2',0,'🔗 LINK'));
   d.links.filter(x=>x.l).forEach(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','link','✧ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; s1.append(a);} else s1.append(el('div','link','✧ '+x.l)); });
-  const s2 = el('div','card'); s2.append(el('h2',0,'💿 '+d.infoT), el('p','note',d.info));
-  side.append(s1,s2); pl.append(main,side); b.append(hero,pl); w.append(b); return w;
+  bot.append(s1);
+  on.filter(s=>s.k==='info').forEach(s=>{ const c=el('div','card'); c.append(el('h2',0,'💿 '+s.t),el('p','note',s.x)); bot.append(c); });
+  b.append(bot); w.append(b);
+  const st=el('div','stbar2'); st.append(el('span',0,'완료'),el('span',0,'Internet zone · Protected mode')); w.append(st);
+  const tk=el('div','task'), clk=el('span','clk');
+  const tick=()=>{ const n=new Date(); clk.textContent='☼ '+String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'); }; tick();
+  const iv=setInterval(()=>{ if(!clk.isConnected) return clearInterval(iv); tick(); },30000);
+  tk.append(el('span','st','⊞ 시작'),el('span','tb1','about '+d.name),clk);
+  root.append(top,w,tk); return root;
 }
 
 const linkEls = d => d.links.filter(x=>x.l).map(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','link','✧ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; return a; } return el('div','link','✧ '+x.l); });
@@ -157,13 +187,14 @@ function viewAngel(d) {
   const w=el('section','angel'), n=el('div','ain');
   [['🪽','dl'],['🦄','dr'],['👼','dbl'],['👼','dbr'],['†','sw1'],['†','sw2']].forEach(([c,k])=>{ const s=el('span','dc '+k,c); s.setAttribute('aria-hidden','true'); w.append(s); });
   n.append(el('div','ask','seen this angel?'),el('div','halo'),avEl(d),el('h1',0,d.name),el('div','handle',d.handle),el('p','intro',d.intro),el('div','fl','🕊️ 🐇 🤍'));
-  const tg=d.tags.filter(Boolean);
-  if(tg.length){ const p=el('div','pw'), l=el('div','pwl'); p.append(el('div','pwt',d.l1)); tg.forEach((x,i)=>l.append(el('div','pwr',String(i+1).padStart(2,'0')+'. '+x))); p.append(l); n.append(p); }
-  n.append(el('div','sec',d.l2),el('p','pre',d.mine));
+  const on=d.secs.filter(s=>s.on);
+  on.filter(s=>s.k!=='info').forEach(s=>{
+    if(s.k==='tags'){ const tg=s.tags.filter(Boolean), p=el('div','pw'), l=el('div','pwl'); p.append(el('div','pwt',s.t)); tg.forEach((x,i)=>l.append(el('div','pwr',String(i+1).padStart(2,'0')+'. '+x))); p.append(l); n.append(p); }
+    else n.append(el('div','sec',s.t),el('p','pre',s.x)); });
   const ls=d.links.filter(x=>x.l);
   if(ls.length){ n.append(el('div','sec','LINK')); ls.forEach(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','alk','CLICK to '+x.l+'!'); a.href=x.u; a.target='_blank'; a.rel='noopener'; n.append(a); } else n.append(el('div','alk','CLICK to '+x.l+'!')); }); }
-  const np=el('div','np'), nt=el('div','npt'); nt.append(el('span',0,d.infoT+' - Notepad'),el('span','npx','_ □ ×'));
-  np.append(nt,el('div','npm','File  Edit  Search  Help'),el('div','npb',d.info)); n.append(np);
+  on.filter(s=>s.k==='info').forEach(s=>{ const np=el('div','np'), nt=el('div','npt'); nt.append(el('span',0,s.t+' - Notepad'),el('span','npx','_ □ ×'));
+    np.append(nt,el('div','npm','File  Edit  Search  Help'),el('div','npb',s.x)); n.append(np); });
   w.append(n); return w;
 }
 function viewChat(d) {
@@ -173,8 +204,7 @@ function viewChat(d) {
   const b=el('div','chb'); b.append(el('div','day',now.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+' '+tm));
   const bub=(...k)=>{ const u=el('div','bub'); u.append(...k); b.append(u); return u; };
   bub(el('b',0,d.name),d.intro);
-  const r=bub(el('b',0,d.l1)); d.tags.filter(Boolean).forEach(x=>r.append(el('span','tag',x)));
-  bub(el('b',0,d.l2),d.mine); bub(el('b',0,d.infoT),d.info);
+  d.secs.filter(s=>s.on).forEach(s=>{ if(s.k==='tags'){ const r=bub(el('b',0,s.t)); s.tags.filter(Boolean).forEach(x=>r.append(el('span','tag',x))); } else bub(el('b',0,s.t),s.x); });
   linkEls(d).forEach(a=>{ a.className='bub me'; b.append(a); });
   const cp=el('div','cmp'); cp.append(el('div','fd',d.msg?'↓ 아래에서 익명 메시지 보내기':'Text Message'),el('span','nb','Send'));
   const kb=el('div','kb'); kb.setAttribute('aria-hidden','true');
@@ -185,7 +215,7 @@ function viewChat(d) {
 function profileView(d) { return ({angel:viewAngel,chat:viewChat}[d.t]||viewSky)(d); }
 
 function msgBox(id) {
-  const c=el('div','card'); c.style.marginTop='14px'; c.append(el('h2',0,'💌 익명 메시지'));
+  const c=el('div','card'); c.id='msgbox'; c.style.marginTop='14px'; c.append(el('h2',0,'💌 익명 메시지'));
   const tabs=el('div','chips'), ta=el('textarea'), cv=el('canvas'), tools=el('div','chips'), send=el('button','btn','익명으로 보내기');
   let mode='text', down=false, dirty=false, color='#2b3640';
   ta.maxLength=500; ta.placeholder='익명으로 남기기! (보낸 사람은 알 수 없어요)';
@@ -246,9 +276,23 @@ function editor(st) {
     fi.type='file'; fi.accept='image/*'; fi.style.display='none'; fb.type='button'; fb.style.marginTop='6px'; fb.onclick=()=>fi.click();
     fi.onchange=async()=>{ const f=fi.files[0]; if(!f) return; try{ d.av=await photoToData(f); i.value=''; i.placeholder='📷 내 사진 사용 중'; paint(); toast('사진 적용! 저장하면 반영돼요'); }catch(e){ toast('사진을 불러오지 못했어요 😢'); } fi.value=''; };
     form.append(l,i,fb,fi); } field('소개','intro',1);
-  field('섹션1 제목','l1');
-  const tl=el('label',0,'섹션1 태그 (쉼표로 구분)'), ti=el('input'); ti.value=d.tags.join(', '); ti.oninput=()=>{d.tags=ti.value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);paint()}; form.append(tl,ti);
-  field('섹션2 제목','l2'); field('섹션2 내용','mine',1); field('정보 박스 제목','infoT'); field('정보 박스 내용','info',1);
+  const secBox=el('div'), TN={tags:'🫧 태그(버블)',text:'📝 글',info:'💿 정보박스'};
+  const mv=(i,dir)=>{ const j=i+dir; if(j<0||j>=d.secs.length) return; [d.secs[i],d.secs[j]]=[d.secs[j],d.secs[i]]; drawSecs(); paint(); };
+  const drawSecs=()=>{ secBox.replaceChildren(); d.secs.forEach((s,i)=>{
+    const c=el('div','card'); c.style.cssText='margin:10px 0;padding:10px';
+    const hd=el('div'); hd.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:4px';
+    const nm=el('b',0,TN[s.k]); nm.style.fontSize='12px';
+    const tg=el('label'), cb=el('input'); cb.type='checkbox'; cb.checked=s.on!==false; cb.style.cssText='width:auto;margin-right:3px'; cb.onchange=()=>{s.on=cb.checked;paint()}; tg.style.cssText='margin:0 4px 0 0;display:inline-block;white-space:nowrap'; tg.append(cb,'표시');
+    const mk=(txt,fn)=>{ const b=el('button','btn sub',txt); b.type='button'; b.style.padding='4px 8px'; b.onclick=fn; return b; };
+    const bt=el('div'); bt.style.cssText='display:flex;gap:4px;align-items:center'; bt.append(tg,mk('↑',()=>mv(i,-1)),mk('↓',()=>mv(i,1)),mk('삭제',()=>{ d.secs.splice(i,1); drawSecs(); paint(); }));
+    hd.append(nm,bt);
+    const ti=el('input'); ti.value=s.t; ti.placeholder='제목'; ti.oninput=()=>{s.t=ti.value;paint()}; c.append(hd,ti);
+    if(s.k==='tags'){ const x=el('input'); x.value=s.tags.join(', '); x.placeholder='태그 (쉼표로 구분)'; x.style.marginTop='6px'; x.oninput=()=>{s.tags=x.value.split(/[,，]/).map(q=>q.trim()).filter(Boolean);paint()}; c.append(x); }
+    else { const x=el('textarea'); x.value=s.x; x.placeholder='이곳에 글을 작성하세요'; x.style.marginTop='6px'; x.oninput=()=>{s.x=x.value;paint()}; c.append(x); }
+    secBox.append(c); }); };
+  const addRow=el('div','chips'); [['tags','＋ 태그'],['text','＋ 글'],['info','＋ 정보박스']].forEach(([k,l])=>{ const b=el('button','chip',l); b.type='button';
+    b.onclick=()=>{ if(d.secs.length>=8) return toast('섹션은 최대 8개예요'); d.secs.push({k,t:'새 섹션',tags:k==='tags'?['태그1']:[],x:'',on:true}); drawSecs(); paint(); }; addRow.append(b); });
+  form.append(el('label',0,'섹션 (제목 · 내용 · 표시 끄고 켜기 · 순서 · 삭제)'),secBox,addRow); drawSecs();
   form.append(el('label',0,'링크 (이름 / https:// 주소)'));
   for (let i=0;i<4;i++){ d.links[i]=d.links[i]||{l:'',u:''}; const r=el('div','row'), n=el('input'), u=el('input'); n.value=d.links[i].l; u.value=d.links[i].u; n.placeholder='이름'; u.placeholder='https://';
     n.oninput=()=>{d.links[i].l=n.value;paint()}; u.oninput=()=>{d.links[i].u=u.value;paint()}; r.append(n,u); r.style.marginBottom='6px'; form.append(r); }
