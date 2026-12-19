@@ -7,10 +7,20 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 @import url('https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css');
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Nanum+Myeongjo&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Pinyon+Script&family=Nanum+Myeongjo&family=Gowun+Batang&display=swap');
+@font-face{font-family:'DungGeunMo';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');font-weight:normal;font-style:normal}
+@font-face{font-family:'LeeSeoyun';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2202-2@1.0/LeeSeoyun.woff') format('woff');font-weight:normal;font-style:normal}
+@font-face{font-family:'OwnglyphMeetme';src:url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-5@1.0/Ownglyph_meetme-Rg.woff2') format('woff2');font-weight:normal;font-style:normal}
+
 :root,[data-t=sky]{--bg:radial-gradient(circle,rgba(255,255,255,.6) 1px,transparent 1.6px) 0 0/9px 9px,linear-gradient(145deg,#d8f5f7,#a9dce9 42%,#d7eff4);--tb:linear-gradient(180deg,#8ed8ee,#45acd0 48%,#278db9 52%,#6cc6df);--ink:#28566a;--deep:#277f9e;--soft:#e0f5f8;--line:#8ed8ee;--sh:42,120,148}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:Galmuri11,sans-serif;background:var(--bg);background-attachment:fixed;padding-bottom:60px}
+body[data-f=galmuri]{font-family:Galmuri11,sans-serif !important}
+body[data-f=dunggeun]{font-family:'DungGeunMo',sans-serif !important}
+body[data-f=meetme]{font-family:'OwnglyphMeetme','LeeSeoyun',sans-serif !important}
+body[data-f=gowun]{font-family:'Gowun Batang',serif !important}
+body[data-f=myeongjo]{font-family:'Nanum Myeongjo',serif !important}
+
 button,input,textarea{font-family:inherit;color:var(--ink)}
 .wrap{width:min(960px,calc(100% - 20px));margin:22px auto}
 .window{background:rgba(255,255,255,.55);border:1px solid #fff;border-radius:11px 11px 7px 7px;box-shadow:0 12px 28px rgba(var(--sh),.18);backdrop-filter:blur(14px);overflow:hidden}
@@ -25,7 +35,8 @@ h1{margin:0 0 4px;font-size:24px;color:var(--deep)}h2{margin:0 0 10px;font-size:
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .tcard{cursor:pointer;text-align:left;padding:0;border:0;background:none}
 .tcard .window{transition:transform .15s}.tcard:hover .window{transform:translateY(-3px)}
-.tcard .pv{padding:12px;font-size:12px;background:var(--bg);color:var(--ink)}
+.tcard .pv{padding:12px;font-size:12px;background:var(--bg);color:var(--ink);border:1px solid #fff;border-radius:10px;text-align:center;min-height:96px;transition:transform .15s}
+.tcard:hover .pv{transform:translateY(-3px)}
 .tcard .pv i{display:inline-block;padding:3px 8px;margin:6px 4px 0 0;border-radius:12px;background:#fff;font-style:normal;font-size:11px}
 .edit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
 @media(max-width:760px){.edit{grid-template-columns:1fr}}
@@ -47,16 +58,46 @@ textarea{resize:vertical;min-height:66px;line-height:1.5}
 .pre{font-size:13px;line-height:1.8;margin:0;white-space:pre-wrap;word-break:break-word}
 .share{display:none}.share input{margin:4px 0 8px}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:8px;background:#28566a;color:#fff;font-size:12px;display:none;z-index:9}
-[data-t=angel]{--bg:radial-gradient(circle,rgba(86,128,200,.55) 1.1px,transparent 1.8px) 0 0/6px 6px,radial-gradient(ellipse at 15% 0%,#fff,transparent 50%),linear-gradient(165deg,#a8c0ea,#e6edf9 48%,#b4cbee);--tb:linear-gradient(#fafafc,#c3c7d2);--ink:#666a78;--deep:#7f849a;--soft:#f3f4f8;--line:#c3c8d6;--sh:100,115,150}
+
+/* 큐트코어(angel) 테마 변수 */
+[data-t=angel]{
+  --bg:radial-gradient(circle,#ffcce0 1.8px,transparent 2.2px) 0 0/14px 14px,linear-gradient(180deg,#ffe9f2,#ffd9e9);
+  --tb:linear-gradient(180deg,#ffb8d2,#ff85b3);
+  --ink:#8c4b66;
+  --deep:#e04d82;
+  --soft:#fff0f6;
+  --line:#f7b2cd;
+  --sh:224,77,130;
+}
 [data-t=chat]{--bg:#c9d4e2;--tb:linear-gradient(#b6c4d9,#8ea3c3 49%,#7f96ba 50%,#8ea6c8);--ink:#2b3640;--deep:#4a6a96;--soft:#fff;--line:#b5c3d6;--sh:50,70,90}
-body[data-t=angel]{font-family:'Playfair Display','Nanum Myeongjo',serif}
+body[data-t=angel]{font-family:'OwnglyphMeetme','LeeSeoyun',sans-serif}
 body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',sans-serif}
-[data-t=angel] .btn,[data-t=angel] .chip.on{color:#5b5f72;text-shadow:0 1px #fff}
-[data-t=angel] .titlebar{color:#666a78;text-shadow:0 1px #fff}
-[data-t=angel] .avatar{filter:grayscale(1)}
-.tcard .pv{border:1px solid #fff;border-radius:10px;text-align:center;min-height:96px;transition:transform .15s}.tcard:hover .pv{transform:translateY(-3px)}
 .tcard[data-t=chat] .pv{background:repeating-linear-gradient(90deg,#fff 0 7px,#edf1f7 7px 8px);padding:10px 6px}
-.col-chat{max-width:390px;margin:0 auto}.col-angel{max-width:560px;margin:0 auto}
+.tcard[data-t=angel] .pv{background:radial-gradient(circle,#ffcce0 1.5px,transparent 2px) 0 0/10px 10px,#fff0f6;border:2px dashed #f7b2cd}
+.col-chat{max-width:390px;margin:0 auto}.col-angel{max-width:680px;margin:0 auto}
+
+/* 큐트코어 레이스 & 2단 레이아웃 */
+.cute-wrap{position:relative;padding:14px;background:radial-gradient(circle,#fff 0 6px,#ffd6e7 6.5px 7.5px,#fff 8px 10px,transparent 10.5px) 0 0/20px 20px round;filter:drop-shadow(0 8px 18px rgba(224,77,130,.22))}
+.cute-in{background:#fff8fb;border:2px solid #f7b2cd;border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 3px #fff}
+.cute-banner{padding:20px 14px 16px;text-align:center;background:repeating-linear-gradient(45deg,#ffe2ee,#ffe2ee 10px,#fff0f6 10px,#fff0f6 20px);border-bottom:2px dashed #f7b2cd;position:relative}
+.cute-banner .ribbon{font-size:18px;letter-spacing:4px;margin-bottom:4px}
+.cute-banner h1{font-family:inherit;font-size:30px;line-height:1.25;font-weight:bold;color:#e04d82;text-shadow:2px 2px 0 #fff,0 0 8px #ffb5d1;margin:0}
+.cute-banner .handle{font-size:12px;color:#b86b89;margin-top:4px}
+.cute-grid{display:grid;grid-template-columns:190px minmax(0,1fr);gap:14px;padding:14px;align-items:start}
+@media(max-width:600px){.cute-grid{grid-template-columns:1fr}}
+.cute-side{display:flex;flex-direction:column;gap:10px}
+.cute-card{background:#fff;border:1.5px solid #f7b2cd;border-radius:12px;padding:10px;position:relative;box-shadow:0 3px 0 #ffe0ec}
+.cute-badge{display:inline-block;padding:2px 9px;font-size:11px;font-weight:bold;color:#e04d82;background:#ffe3ee;border:1px dashed #f497ba;border-radius:12px;margin-bottom:8px}
+.cute-card .avatar{margin:0 auto 6px;width:90px;height:90px;font-size:38px;border:3px solid #fff;box-shadow:0 0 0 2px #f7b2cd,0 4px 10px rgba(224,77,130,.18);background:linear-gradient(145deg,#fff,#ffe6f0)}
+.cute-hd{display:inline-block;width:100%;padding:4px 9px;margin:-2px 0 8px;font-size:12px;font-weight:bold;color:#fff;background:repeating-linear-gradient(90deg,#ff9ec1,#ff9ec1 8px,#ffb3cf 8px,#ffb3cf 16px);border-radius:8px;text-shadow:0 1px 1px rgba(180,50,95,.35)}
+.cute-hd::before{content:"🎀 "}
+.cute-lk{display:block;padding:6px 8px;margin:5px 0;border-radius:8px;font-size:12px;color:#b84d75;text-decoration:none;background:#fff0f6;border:1px dashed #f4a4c2;transition:transform .12s}
+.cute-lk:hover{transform:translateX(2px);background:#ffe3ee}
+.cute-main{display:flex;flex-direction:column;gap:12px}
+.cute-tag{display:inline-block;padding:4px 10px;margin:0 5px 5px 0;border-radius:14px;font-size:12px;color:#b84d75;background:#fff0f6;border:1.5px dashed #f497ba}
+.cute-foot{padding:8px 12px;text-align:center;font-size:11px;color:#c77996;background:#fff0f6;border-top:2px dashed #f7b2cd}
+
+/* 채팅창(chat) 스타일 */
 .ph{border-radius:14px;overflow:hidden;border:1px solid #fff;background:#fff;box-shadow:0 14px 34px rgba(30,45,70,.4);font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',sans-serif;color:#111}
 .sbar{display:flex;justify-content:space-between;align-items:center;padding:3px 8px;background:linear-gradient(#3d3d3d,#000);color:#fff;font-size:12px;font-weight:bold}
 .sbar .bat{display:block;width:22px;height:10px;border:1px solid #fff;border-radius:3px;background:linear-gradient(90deg,#fff 0 80%,transparent 80%)}
@@ -75,29 +116,8 @@ body[data-t=chat]{font-family:Helvetica,Arial,'Noto Sans KR','Malgun Gothic',san
 .kr{display:flex;gap:4px;margin-bottom:6px;padding:0 1px}.kr:nth-child(2){padding:0 5%}
 .k{flex:1;min-width:0;height:34px;display:grid;place-items:center;font-size:17px;color:#222;background:linear-gradient(#fdfdfd,#c9ced6);border-radius:5px;box-shadow:0 1px 0 #151b29}
 .k.sp{flex:1.4;background:linear-gradient(#aeb7c6,#7a8497);color:#fff;font-size:13px}.k.w2{flex:2}.k.w6{flex:6;font-size:13px}
-.angel{position:relative;margin-top:60px;padding:12px;background:radial-gradient(circle,#fff 0 5px,#d9dce4 5.5px 6.5px,#f6f6f9 7px 9.5px,#bfc3cf 10px 11px,transparent 11.5px) 0 0/24px 24px round;filter:drop-shadow(0 10px 18px rgba(70,90,140,.35))}
-.ain{position:relative;z-index:1;padding:60px 32px 72px;text-align:center;background:linear-gradient(#fdfdff,#f1f2f7);border:1px solid #c3c7d3;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px #dfe1e8,inset 0 0 40px rgba(255,255,255,.9)}
-.dc{position:absolute;z-index:2;line-height:1;pointer-events:none;filter:grayscale(1) drop-shadow(0 2px 4px rgba(60,70,100,.35))}
-.dl{top:-26px;left:-6px;font-size:50px}.dr{top:-42px;right:-10px;font-size:68px}.dbl{bottom:-16px;left:-8px;font-size:52px}.dbr{bottom:-16px;right:-8px;font-size:52px;transform:scaleX(-1)}
-.sw1,.sw2{font-family:'Playfair Display',serif;font-size:34px;color:#9498a8;transform:scaleY(2.6);transform-origin:top;filter:drop-shadow(0 1px 0 #fff)}.sw1{left:7px;top:80px}.sw2{right:7px;top:80px}
-.ask{font-family:'Pinyon Script','Nanum Myeongjo',serif;font-size:22px;color:#9a9eb0;text-shadow:0 1px 0 #fff;margin-bottom:8px}
-.halo{width:92px;height:24px;margin:0 auto -14px;border:4px solid #fff;outline:1px solid #cfd2dc;border-radius:50%;box-shadow:0 0 12px #fff,0 0 3px #b8bccb,inset 0 0 6px #d9dce5;position:relative;z-index:1}
-.angel .avatar{margin:0 auto 10px;width:104px;height:104px;font-size:44px;box-shadow:0 0 0 5px rgba(255,255,255,.7),0 0 0 6px #cfd2dc,0 4px 16px rgba(80,90,130,.35)}
-.angel h1{font:400 42px/1.15 'Pinyon Script','Nanum Myeongjo',serif;color:#868a9c;text-shadow:0 1px 0 #fff,0 0 12px #fff;margin:6px 0 0}
-.angel .handle{font-style:italic;color:#8a8ea0}
-.angel .intro,.angel .pre{font-size:15px;font-style:italic;line-height:1.7;color:#6a6e7d}
-.fl{filter:grayscale(1);letter-spacing:8px;margin:12px 0 0;font-size:20px}
-.sec{margin:26px 0 8px;font-size:14px;letter-spacing:3px;color:var(--deep)}.sec:before,.sec:after{content:" ✦ "}
-.alk{display:block;margin:4px 0;font-size:16px;color:#5f6475;text-decoration:underline;text-underline-offset:3px}a.alk:hover{color:#3d4f8a}
-.pw{margin:22px auto 0;max-width:420px;text-align:left;padding:10px 12px 14px;border-radius:18px;background:linear-gradient(#f7f7f9,#b8bbc6);border:1px solid #fff;box-shadow:0 8px 18px rgba(70,80,120,.3),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.12)}
-.pwt{font-family:Arial,sans-serif;font-weight:bold;font-size:13px;color:#7b7f8c;text-shadow:0 1px #fff;margin-bottom:8px}
-.pwl{max-height:190px;overflow:auto;padding:8px 12px;border-radius:9px;color:#fff;background:linear-gradient(#80838f,#a2a5b0);box-shadow:inset 0 2px 6px rgba(0,0,0,.35),0 1px 0 #fff;font-size:15px;text-shadow:0 1px 1px rgba(0,0,0,.3)}.pwr{padding:2px 0}
-.np{margin:24px auto 0;max-width:420px;text-align:left;background:#d4d4d8;border:1px solid #fff;outline:1px solid #8c8f99;box-shadow:2px 2px 0 rgba(0,0,0,.25),0 6px 14px rgba(80,90,130,.25);font-family:Galmuri11,Arial,sans-serif}
-.npt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 5px;background:linear-gradient(90deg,#7d8190,#b9bdca);color:#fff;font-size:12px;font-weight:bold}
-.npt span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.npx{flex:0 0 auto;padding:0 4px;letter-spacing:3px;background:#d4d4d8;color:#222;border:1px solid #fff;border-right-color:#666;border-bottom-color:#666}
-.npm{padding:2px 7px;font-size:12px;color:#222;word-spacing:4px}
-.npb{margin:0 3px 3px;padding:8px 10px;min-height:56px;font-size:13px;line-height:1.7;color:#333;background:#fff;border:2px inset #aaa;font-style:normal;white-space:pre-wrap;word-break:break-word}
+
+/* 윈도우(sky) 스타일 */
 .dot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .dtop{display:flex;justify-content:center;gap:22px;margin:4px 0 16px}
 .dic{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 6px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--ink)}
@@ -125,11 +145,20 @@ try {
 } catch (e) {
   console.error("Supabase 로드 실패:", e);
 }
+
 const S = (k,t,o={}) => ({k,t,tags:[],x:'',on:true,...o});
+const FONTS = {
+  auto: '기본',
+  galmuri: '갈무리',
+  dunggeun: '둥근모',
+  meetme: '온글잎 밑미체',
+  gowun: '고운바탕',
+  myeongjo: '나눔명조'
+};
 const TPL = {
-  sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'이곳에 글을 작성하세요',secs:[S('tags','버닝 장르',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','PROFILE INFO',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
-  angel:{name:'🪽 엔젤코어',d:{t:'angel',msg:true,name:'이름',handle:'@handle',av:'🪽',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
-  chat:{name:'💬 채팅창',d:{t:'chat',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'이곳에 글을 작성하세요',secs:[S('tags','취향',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','공지',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}}
+  sky:{name:'☁️ Y2K 윈도우',d:{t:'sky',f:'auto',msg:true,name:'이름',handle:'@handle',av:'🫧',intro:'이곳에 글을 작성하세요',secs:[S('tags','버닝 장르',{tags:['장르1','장르2']}),S('text','지뢰',{x:'이곳에 글을 작성하세요'}),S('info','PROFILE INFO',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  angel:{name:'🎀 큐트코어',d:{t:'angel',f:'meetme',msg:true,name:'이름',handle:'@handle',av:'🐰',intro:'이곳에 글을 작성하세요',secs:[S('tags','좋아하는 것',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','ABOUT',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}},
+  chat:{name:'💬 채팅창',d:{t:'chat',f:'auto',msg:true,name:'이름',handle:'@handle',av:'🐥',intro:'이곳에 글을 작성하세요',secs:[S('tags','취향',{tags:['장르1','장르2']}),S('text','주의사항',{x:'이곳에 글을 작성하세요'}),S('info','공지',{x:'이곳에 글을 작성하세요'})],links:[{l:'X / Twitter',u:''}]}}
 };
 const $ = id => document.getElementById(id);
 const el = (t,c,x) => { const e=document.createElement(t); if(c)e.className=c; if(x!=null)e.textContent=x; return e; };
@@ -150,9 +179,17 @@ const photoToData = file => new Promise((res,rej)=>{ const u=URL.createObjectURL
   im.onerror=()=>{ URL.revokeObjectURL(u); rej(); }; im.src=u; });
 const KS = ['tags','text','info'];
 const secsOf = d => Array.isArray(d.secs) ? d.secs : [{k:'tags',t:d.l1,tags:d.tags,on:true},{k:'text',t:d.l2,x:d.mine,on:true},{k:'info',t:d.infoT,x:d.info,on:true}];
-const safe = d => ({ msg:d.msg!==false, t:TPL[d.t]?d.t:'sky', name:String(d.name||'').slice(0,40), handle:String(d.handle||'').slice(0,40), av:cleanAv(d.av), intro:String(d.intro||'').slice(0,300),
+const safe = d => ({ msg:d.msg!==false, t:TPL[d.t]?d.t:'sky', f:FONTS[d.f]?d.f:'auto', name:String(d.name||'').slice(0,40), handle:String(d.handle||'').slice(0,40), av:cleanAv(d.av), intro:String(d.intro||'').slice(0,300),
   secs:secsOf(d).slice(0,8).map(s=>({k:KS.includes(s.k)?s.k:'text',t:String(s.t||'').slice(0,30),x:String(s.x||'').slice(0,600),tags:(s.tags||[]).slice(0,20).map(x=>String(x).slice(0,30)),on:s.on!==false})),
   links:(d.links||[]).slice(0,5).map(x=>({l:String(x.l||'').slice(0,30),u:String(x.u||'').slice(0,300)})) });
+
+function avEl(d) {
+  const av=el('div','avatar');
+  if(isImg(d.av)){ const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); }
+  else av.textContent=d.av||'🫧';
+  return av;
+}
+const linkEls = d => d.links.filter(x=>x.l).map(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','link','✧ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; return a; } return el('div','link','✧ '+x.l); });
 
 function viewSky(d) {
   const root=el('div'), top=el('div','dtop');
@@ -164,8 +201,7 @@ function viewSky(d) {
   const tbar=el('div','titlebar'), wb=el('span','wb'); ['_','□','×'].forEach(c=>wb.append(el('i',0,c))); tbar.append(el('span',0,`about ${d.name}...`),wb); w.append(tbar);
   const mb=el('div','menubar'); ['파일(F)','편집(E)','보기(V)','즐겨찾기(A)','도움말(H)'].forEach(x=>mb.append(el('span',0,x))); w.append(mb);
   const b = el('div','body'); b.style.background = 'var(--bg)';
-  const hero = el('div','hero card'), av = el('div','avatar');
-  if (isImg(d.av)) { const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent = d.av || '🫧';
+  const hero = el('div','hero card'), av = avEl(d);
   const who = el('div'); who.append(el('h1',0,d.name), el('div','handle',d.handle), el('p','intro',d.intro)); hero.append(av,who); b.append(hero);
   const on=d.secs.filter(s=>s.on);
   on.filter(s=>s.k!=='info').forEach(s=>{ const c=el('div','card'); c.append(el('h2','dt',s.t));
@@ -183,22 +219,53 @@ function viewSky(d) {
   root.append(top,w,tk); return root;
 }
 
-const linkEls = d => d.links.filter(x=>x.l).map(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','link','✧ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; return a; } return el('div','link','✧ '+x.l); });
-function avEl(d) { const av=el('div','avatar'); if(isImg(d.av)){ const i=el('img'); i.src=d.av; i.alt=''; i.onerror=()=>{av.textContent='🫧'}; av.append(i); } else av.textContent=d.av||'🫧'; return av; }
 function viewAngel(d) {
-  const w=el('section','angel'), n=el('div','ain');
-  [['🪽','dl'],['🦄','dr'],['👼','dbl'],['👼','dbr'],['†','sw1'],['†','sw2']].forEach(([c,k])=>{ const s=el('span','dc '+k,c); s.setAttribute('aria-hidden','true'); w.append(s); });
-  n.append(el('div','ask','seen this angel?'),el('div','halo'),avEl(d),el('h1',0,d.name),el('div','handle',d.handle),el('p','intro',d.intro),el('div','fl','🕊️ 🐇 🤍'));
-  const on=d.secs.filter(s=>s.on);
-  on.filter(s=>s.k!=='info').forEach(s=>{
-    if(s.k==='tags'){ const tg=s.tags.filter(Boolean), p=el('div','pw'), l=el('div','pwl'); p.append(el('div','pwt',s.t)); tg.forEach((x,i)=>l.append(el('div','pwr',String(i+1).padStart(2,'0')+'. '+x))); p.append(l); n.append(p); }
-    else n.append(el('div','sec',s.t),el('p','pre',s.x)); });
+  const wrap=el('section','cute-wrap'), inner=el('div','cute-in');
+  const ban=el('div','cute-banner');
+  ban.append(el('div','ribbon','｡˚ 🎀 ˚｡'), el('h1',0,d.name), el('div','handle',d.handle));
+
+  const grid=el('div','cute-grid');
+  const side=el('aside','cute-side');
+  const pc=el('div','cute-card'); pc.style.textAlign='center';
+  pc.append(el('div','cute-badge','♡ Nice to meet you!'), avEl(d));
+  side.append(pc);
+
   const ls=d.links.filter(x=>x.l);
-  if(ls.length){ n.append(el('div','sec','LINK')); ls.forEach(x=>{ if(/^https:\/\//.test(x.u)){ const a=el('a','alk','CLICK to '+x.l+'!'); a.href=x.u; a.target='_blank'; a.rel='noopener'; n.append(a); } else n.append(el('div','alk','CLICK to '+x.l+'!')); }); }
-  on.filter(s=>s.k==='info').forEach(s=>{ const np=el('div','np'), nt=el('div','npt'); nt.append(el('span',0,s.t+' - Notepad'),el('span','npx','_ □ ×'));
-    np.append(nt,el('div','npm','File  Edit  Search  Help'),el('div','npb',s.x)); n.append(np); });
-  w.append(n); return w;
+  if(ls.length){
+    const lc=el('div','cute-card');
+    lc.append(el('div','cute-hd','Links'));
+    ls.forEach(x=>{
+      if(/^https:\/\//.test(x.u)){ const a=el('a','cute-lk','♡ '+x.l); a.href=x.u; a.target='_blank'; a.rel='noopener'; lc.append(a); }
+      else lc.append(el('div','cute-lk','♡ '+x.l));
+    });
+    side.append(lc);
+  }
+
+  const main=el('main','cute-main');
+  const introC=el('div','cute-card');
+  introC.append(el('div','cute-hd','Welcome!'), el('p','pre',d.intro));
+  main.append(introC);
+
+  d.secs.filter(s=>s.on).forEach(s=>{
+    const sc=el('div','cute-card');
+    sc.append(el('div','cute-hd',s.t));
+    if(s.k==='tags'){
+      const tg=el('div');
+      s.tags.filter(Boolean).forEach(x=>tg.append(el('span','cute-tag','♥ '+x)));
+      sc.append(tg);
+    } else {
+      sc.append(el('p','pre',s.x));
+    }
+    main.append(sc);
+  });
+
+  grid.append(side, main);
+  const foot=el('div','cute-foot','｡ﾟﾟ･｡･ﾟﾟ｡ ˚₊· ͟͟͞͞➳❥ cutecore profile ｡ﾟﾟ･｡･ﾟﾟ｡');
+  inner.append(ban, grid, foot);
+  wrap.append(inner);
+  return wrap;
 }
+
 function viewChat(d) {
   const now=new Date(), tm=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}), f=el('section','ph');
   const sb=el('div','sbar'); sb.append(el('span',0,'▂▄▆█ AT&T'),el('span',0,tm),el('i','bat'));
@@ -253,11 +320,15 @@ function inboxBox(id,k) {
 }
 
 function home() {
-  document.body.dataset.t = 'sky'; const a=$('app'); a.innerHTML='';
+  document.body.dataset.t = 'sky'; document.body.dataset.f = 'auto'; const a=$('app'); a.innerHTML='';
   const w = el('section','window'); w.append(el('div','titlebar','profile maker ✧'));
   const b = el('div','body'); const hd = el('div','card'); hd.append(el('h1',0,'나만의 프로필 만들기'), el('p','note','양식을 고르고 → 내용을 바꾸고 → 링크로 공유해요. 로그인은 필요 없어요.')); b.append(hd);
   const g = el('div','grid');
-  const TH = {sky:'<b>☁️ about me...</b><br><i>장르1</i><i>장르2</i>', angel:'<div class="halo" style="width:46px;height:14px;border-width:3px;margin:6px auto -6px"></div><div class="avatar" style="width:44px;height:44px;margin:0 auto 4px;font-size:20px">🪽</div><b>✦ angel ✦</b>', chat:'<div class="bub" style="max-width:100%;margin:6px 6px 8px;text-align:left">💬 안녕하세요!</div><div class="bub me" style="margin:4px 6px 4px auto;width:fit-content">✧ LINK</div>'};
+  const TH = {
+    sky:'<b>☁️ about me...</b><br><i>장르1</i><i>장르2</i>',
+    angel:'<div class="avatar" style="width:44px;height:44px;margin:0 auto 4px;font-size:20px;border:2px solid #f7b2cd">🐰</div><b style="color:#e04d82">🎀 cutecore 🎀</b>',
+    chat:'<div class="bub" style="max-width:100%;margin:6px 6px 8px;text-align:left">💬 안녕하세요!</div><div class="bub me" style="margin:4px 6px 4px auto;width:fit-content">✧ LINK</div>'
+  };
   Object.entries(TPL).forEach(([k,v])=>{
     const c = el('button','tcard'); c.type='button'; c.dataset.t=k; const pv=el('div','pv'); pv.innerHTML=TH[k]; c.append(pv, el('div','note',v.name));
     c.onclick=()=>editor({d:clone(v.d)}); g.append(c);
@@ -273,10 +344,12 @@ function editor(st) {
   const a=$('app'); a.innerHTML=''; let d=st.d, id=st.id||null, key=st.key||null;
   const w=el('section','window'); w.append(el('div','titlebar','✏️ 프로필 편집'));
   const b=el('div','body'), grid=el('div','edit'), form=el('div'), pvBox=el('div');
-  const paint = () => { document.body.dataset.t=d.t; pvBox.replaceChildren(profileView(safe(d))); };
+  const paint = () => { document.body.dataset.t=d.t; document.body.dataset.f=d.f||'auto'; pvBox.replaceChildren(profileView(safe(d))); };
   const field = (lab,k,ml) => { const l=el('label',0,lab), i=el(ml?'textarea':'input'); i.value=d[k]; i.oninput=()=>{d[k]=i.value;paint()}; form.append(l,i); };
   const chips=el('div','chips'); const drawChips=()=>{ chips.replaceChildren(); Object.entries(TPL).forEach(([k,v])=>{ const c=el('button','chip'+(d.t===k?' on':''),v.name); c.type='button'; c.onclick=()=>{d.t=k;drawChips();paint()}; chips.append(c); }); }; drawChips();
   form.append(el('label',0,'양식(색상)'),chips);
+  const fchips=el('div','chips'); const drawFchips=()=>{ fchips.replaceChildren(); Object.entries(FONTS).forEach(([k,v])=>{ const c=el('button','chip'+((d.f||'auto')===k?' on':''),v); c.type='button'; c.onclick=()=>{d.f=k;drawFchips();paint()}; fchips.append(c); }); }; drawFchips();
+  form.append(el('label',0,'폰트 선택'),fchips);
   field('이름','name'); field('아이디','handle'); { const l=el('label',0,'프로필 이미지 (이모지 / https:// 주소 / 내 사진)'), i=el('input'), fb=el('button','btn sub','📁 내 사진 올리기'), fi=el('input'), has=()=>d.av.startsWith('data:');
     i.value=has()?'':d.av; i.placeholder=has()?'📷 내 사진 사용 중':'이모지 또는 https:// 주소'; i.oninput=()=>{d.av=i.value;paint()};
     fi.type='file'; fi.accept='image/*'; fi.style.display='none'; fb.type='button'; fb.style.marginTop='6px'; fb.onclick=()=>fi.click();
@@ -324,7 +397,7 @@ async function viewer(id) {
   a.textContent='불러오는 중...';
   const {data,error}=await SB.rpc('get_profile',{pid:id});
   if (error||!data) { a.replaceChildren(el('div','card','존재하지 않는 프로필이에요 😢')); return; }
-  const d=safe(data); document.body.dataset.t=d.t; document.title=`${d.name} — profile`;
+  const d=safe(data); document.body.dataset.t=d.t; document.body.dataset.f=d.f||'auto'; document.title=`${d.name} — profile`;
   const k=location.hash.slice(1)||(mine()[id]||{}).k;
   const col=el('div','col col-'+d.t); col.append(profileView(d));
   if (d.msg) col.append(msgBox(id));
